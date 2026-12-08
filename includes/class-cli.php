@@ -88,8 +88,8 @@ class CLI {
 	 * : This copy's address, typed to confirm it is the right site. Required unless --dry-run.
 	 *
 	 * [--production-url=<url>]
-	 * : The production website's address. Required the first time; the tools refuse to run there,
-	 * and requests from the copy to it are blocked.
+	 * : The production website's address. Required the first time. Requests from the copy to it are
+	 * blocked, and if this database is later used at that address, the tools refuse to run there.
 	 *
 	 * [--backup-confirmed]
 	 * : Confirms that a backup of this copy exists. Required when a selected tool cannot be undone.

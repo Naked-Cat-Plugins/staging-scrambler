@@ -1,0 +1,639 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_PT_ao90\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: nakedcat-staging-scrambler\n"
+
+msgid "Scrambling finished"
+msgstr "Mascaramento concluído"
+
+msgid "History"
+msgstr "Histórico"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Subject"
+msgstr "Assunto"
+
+msgid "To"
+msgstr "Para"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "No email blocked yet."
+msgstr "Ainda não foi bloqueado nenhum email."
+
+msgid "wp_mail() is replaced by %s. Messages it sends through PHPMailer are stopped, but anything it sends another way is not."
+msgstr "A função wp_mail() é substituída por %s. As mensagens que envia através do PHPMailer são bloqueadas, mas o que enviar de outra forma não é."
+
+msgid "Blocked email"
+msgstr "Emails bloqueados"
+
+msgid "I understand that this copy will reach customers and services again."
+msgstr "Compreendo que esta cópia vai voltar a comunicar com clientes e serviços."
+
+msgid "Switches every tool off, activates the plugins that were deactivated and removes the wp-config.php lines. Email, payments and scheduled tasks then act on the outside world again."
+msgstr "Desliga todas as ferramentas, ativa os plugins que foram desativados e remove as linhas do wp-config.php. O email, os pagamentos e as tarefas agendadas voltam então a comunicar com o exterior."
+
+msgid "Restore"
+msgstr "Repor"
+
+msgid "Run"
+msgstr "Executar"
+
+msgid "Dry run"
+msgstr "Simulação"
+
+msgid "A backup of this copy exists. Needed for the tools that cannot be undone."
+msgstr "Existe uma cópia de segurança deste site. Obrigatório para as ferramentas que não podem ser anuladas."
+
+msgid "Backup"
+msgstr "Cópia de segurança"
+
+msgid "Type %1$s %2$s to confirm this is the staging copy. If the database is later used at another address, the guards stop and ask for this again."
+msgstr "Escreva %1$s %2$s para confirmar que esta é a cópia de staging. Se a base de dados for mais tarde usada noutro endereço, as proteções param e voltam a pedir esta confirmação."
+
+msgid "This copy's address"
+msgstr "Endereço desta cópia"
+
+msgid "The address of the live website this copy was made from. Requests from this copy to it are blocked, and if this database is later used at that address, the tools refuse to run there."
+msgstr "O endereço do site em produção a partir do qual esta cópia foi feita. Os pedidos desta cópia para esse site são bloqueados e, se esta base de dados for mais tarde usada nesse endereço, as ferramentas recusam-se a funcionar."
+
+msgid "This copy's address looks like a live website's address (a domain with no subdomain). Make sure this is the staging copy."
+msgstr "O endereço desta cópia parece o de um site em produção (um domínio sem subdomínio). Confirme que esta é a cópia de staging."
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Now:"
+msgstr "Agora:"
+
+msgid "Its name in WP-CLI"
+msgstr "Nome no WP-CLI"
+
+msgid "The tools on a red background change data for good and cannot be undone. They need a dry run first, the address typed below and a confirmed backup. All the other tools can be undone with Restore."
+msgstr "As ferramentas com fundo vermelho alteram os dados de forma definitiva e não podem ser anuladas. Exigem uma simulação prévia, o endereço escrito abaixo e a confirmação de uma cópia de segurança. Todas as outras ferramentas podem ser anuladas com Repor."
+
+msgid "Environment type"
+msgstr "Tipo de ambiente"
+
+msgid "NOT acting: no tool has been run on this copy yet."
+msgstr "INATIVAS: ainda não foi executada nenhuma ferramenta nesta cópia."
+
+msgid "NOT acting: this copy was confirmed at another address or folder. Run again to confirm it here."
+msgstr "INATIVAS: esta cópia foi confirmada noutro endereço ou pasta. Execute novamente para confirmá-la aqui."
+
+msgid "Acting on this copy."
+msgstr "Ativas nesta cópia."
+
+msgid "The tools refuse to run here."
+msgstr "As ferramentas recusam-se a funcionar aqui."
+
+msgid "Guards"
+msgstr "Proteções"
+
+msgid "Production address"
+msgstr "Endereço de produção"
+
+msgid "Address"
+msgstr "Endereço"
+
+msgid "This copy"
+msgstr "Esta cópia"
+
+msgid "Emails that survived, and order meta not changed"
+msgstr "Emails que sobreviveram e metadados de encomendas não alterados"
+
+msgid "Last scrambling report, %s"
+msgstr "Último relatório de mascaramento, %s"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "Stop for good (what was scrambled stays scrambled)"
+msgstr "Parar definitivamente (o que já foi mascarado mantém-se mascarado)"
+
+msgid "Resume"
+msgstr "Retomar"
+
+msgid "Scrambling in the background. This page reloads every 10 seconds."
+msgstr "A mascarar dados em segundo plano. Esta página é recarregada a cada 10 segundos."
+
+msgid "The scrambling job stopped after an error."
+msgstr "A tarefa de mascaramento parou após um erro."
+
+msgid "Go to Confirm"
+msgstr "Ir para Confirmar"
+
+msgid "You can run it once the problems above are fixed."
+msgstr "Pode executar depois de corrigir os problemas indicados acima."
+
+msgid "You can now run it: confirm below and click Run."
+msgstr "Já pode executar: confirme abaixo e clique em Executar."
+
+msgid "Dry run finished. Nothing was changed."
+msgstr "Simulação concluída. Nada foi alterado."
+
+msgid "Nothing to restore."
+msgstr "Nada para repor."
+
+msgid "Done. The guards act from the next page load:"
+msgstr "Concluído. As proteções atuam a partir do próximo carregamento de página:"
+
+msgid "Restored:"
+msgstr "Reposto:"
+
+msgid "Run this on a staging copy before anyone works on it, especially before you let an AI assistant in. Customers' personal data is replaced with values that are obviously fake, and the copy can no longer email customers, take real payments or send data to other services."
+msgstr "Execute isto numa cópia de staging antes de alguém trabalhar nela, sobretudo antes de dar acesso a um assistente de IA. Os dados pessoais dos clientes são substituídos por valores claramente falsos, e a cópia deixa de poder enviar emails a clientes, receber pagamentos reais ou enviar dados para outros serviços."
+
+msgid "off"
+msgstr "inativo"
+
+msgid "on"
+msgstr "ativo"
+
+msgid "rows of %1$s (%2$s)"
+msgstr "linhas de %1$s (%2$s)"
+
+msgid "messages in the blocked email log"
+msgstr "mensagens no registo de emails bloqueados"
+
+msgid "customer sessions, to delete"
+msgstr "sessões de clientes, a eliminar"
+
+msgid "download permissions"
+msgstr "permissões de descarregamento"
+
+msgid "rows in the customer lookup table"
+msgstr "linhas na tabela de pesquisa de clientes"
+
+msgid "order notes, cleaned with their orders"
+msgstr "notas de encomenda, limpas com as respetivas encomendas"
+
+msgid "orders in the posts tables"
+msgstr "encomendas nas tabelas de artigos (posts)"
+
+msgid "orders in the order tables (HPOS)"
+msgstr "encomendas nas tabelas de encomendas (HPOS)"
+
+msgid "customer accounts"
+msgstr "contas de clientes"
+
+msgid "Keep, cleaned like order notes"
+msgstr "Manter, limpas como as notas de encomenda"
+
+msgid "Replace with \"%s\""
+msgstr "Substituir por \"%s\""
+
+msgid "Notes customers wrote at checkout:"
+msgstr "Notas escritas pelos clientes na finalização de compra:"
+
+msgid "--customer-notes must be \"remove\" or \"clean\", not \"%s\"."
+msgstr "--customer-notes tem de ser \"remove\" ou \"clean\", não \"%s\"."
+
+msgid "Cannot be undone. Make sure this is the staging copy and that a backup exists. Names of other people typed in order notes cannot be detected and are kept."
+msgstr "Não pode ser anulado. Confirme que esta é a cópia de staging e que existe uma cópia de segurança. Os nomes de outras pessoas escritos nas notas de encomenda não podem ser detetados e são mantidos."
+
+msgid "Replaces the names, emails, phone numbers, companies and street addresses of every customer account and order (city, state, postcode and country are kept) with fake ones. The same person gets the same fake values everywhere. Order notes are cleaned, checkout notes removed, saved payment methods and sessions deleted, and every customer password replaced. Staff accounts and their orders are kept."
+msgstr "Substitui os nomes, emails, números de telefone, empresas e moradas de todas as contas de clientes e encomendas (a localidade, o distrito, o código postal e o país são mantidos) por valores falsos. São atribuídos à mesma pessoa os mesmos valores falsos em todo o lado. As notas de encomenda são limpas, as notas da finalização de compra removidas, os métodos de pagamento guardados e as sessões eliminados, e todas as senhas de clientes substituídas. As contas da equipa e as respetivas encomendas são mantidas."
+
+msgid "Scramble users and orders"
+msgstr "Mascarar dados de utilizadores e encomendas"
+
+msgid "never run"
+msgstr "nunca executado"
+
+msgid "job %s"
+msgstr "tarefa %s"
+
+msgid "done on %s"
+msgstr "concluído em %s"
+
+msgid "Scrambled data cannot be restored."
+msgstr "Os dados mascarados não podem ser repostos."
+
+msgid "This tool runs as a job."
+msgstr "Esta ferramenta é executada como uma tarefa."
+
+msgid "comments and reviews"
+msgstr "comentários e avaliações"
+
+msgid "Cannot be undone. Names typed in the text of a comment are kept."
+msgstr "Não pode ser anulado. Os nomes escritos no texto de um comentário são mantidos."
+
+msgid "Replaces the author name, email, IP address, browser and website of every comment and product review with fake ones. The text is kept. A comment left by a customer account gets the same fake name as the account. Staff comments are kept."
+msgstr "Substitui o nome, o email, o endereço IP, o navegador e o site do autor de todos os comentários e avaliações de produtos por valores falsos. O texto é mantido. A um comentário deixado por uma conta de cliente é atribuído o mesmo nome falso da conta. Os comentários da equipa são mantidos."
+
+msgid "Scramble comments and reviews"
+msgstr "Mascarar dados de comentários e avaliações"
+
+msgid "WooCommerce Subscriptions renewals are not charged and WooCommerce webhooks are not delivered."
+msgstr "As renovações do WooCommerce Subscriptions não são cobradas e os webhooks do WooCommerce não são entregues."
+
+msgid "%1$s (%2$s): %3$s"
+msgstr "%1$s (%2$s): %3$s"
+
+msgid "left on"
+msgstr "deixada ativa"
+
+msgid "hidden"
+msgstr "oculta"
+
+msgid "test mode"
+msgstr "modo de teste"
+
+msgid "Leave on"
+msgstr "Deixar ativa"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Test mode"
+msgstr "Modo de teste"
+
+msgid "No online payment gateway is enabled."
+msgstr "Nenhuma gateway de pagamento online está ativa."
+
+msgid "Gateway \"%s\" has no test mode this plugin knows of: use hide or on."
+msgstr "A gateway \"%s\" não tem um modo de teste conhecido por este plugin: use hide ou on."
+
+msgid "Invalid --gateways value \"%s\": use <gateway ID>:<test|hide|on>."
+msgstr "Valor de --gateways inválido \"%s\": use <gateway ID>:<test|hide|on>."
+
+msgid "WooCommerce is not active."
+msgstr "O WooCommerce não está ativo."
+
+msgid "Puts each online payment gateway in test mode, or hides it when it has no test mode we know of. Bank transfer, cheque and cash on delivery stay available. WooCommerce Subscriptions does not charge renewals and WooCommerce webhooks are not delivered."
+msgstr "Coloca cada gateway de pagamento online em modo de teste, ou oculta-a quando não tem um modo de teste conhecido. A transferência bancária, o cheque e o pagamento na entrega continuam disponíveis. O WooCommerce Subscriptions não cobra renovações e os webhooks do WooCommerce não são entregues."
+
+msgid "Payments in test mode"
+msgstr "Pagamentos em modo de teste"
+
+msgid "on, bypass link %s"
+msgstr "ativo, ligação de acesso %s"
+
+msgid "Visitors who are not logged in get the \"staging copy\" page. A bypass link is created."
+msgstr "Aos visitantes sem sessão iniciada é apresentada a página de \"cópia de staging\". É criada uma ligação de acesso."
+
+msgid "Bypass link: %s"
+msgstr "Ligação de acesso: %s"
+
+msgid "No page cache plugin found. If the hosting or a CDN caches pages, clear that cache, or visitors keep seeing cached pages."
+msgstr "Não foi encontrado nenhum plugin de cache de páginas. Se o alojamento ou uma CDN guardar páginas em cache, limpe essa cache, ou os visitantes continuam a ver páginas em cache."
+
+msgid "Page caches cleared: %s. Check that no other cache (hosting, CDN) still serves pages to visitors."
+msgstr "Caches de páginas limpas: %s. Confirme que nenhuma outra cache (alojamento, CDN) continua a servir páginas aos visitantes."
+
+msgid "Create a new bypass link (the current one stops working)"
+msgstr "Criar uma nova ligação de acesso (a atual deixa de funcionar)"
+
+msgid "To stop browsing as a guest, add ?%s=off to any address."
+msgstr "Para deixar de navegar como visitante, adicione ?%s=off a qualquer endereço."
+
+msgid "Bypass link, to browse as a guest (sets a cookie for 30 days):"
+msgstr "Ligação de acesso, para navegar como visitante (define um cookie por 30 dias):"
+
+msgid "Log in"
+msgstr "Iniciar sessão"
+
+msgid "This is a copy of the website, used for testing. It is not open to visitors."
+msgstr "Esta é uma cópia do site, usada para testes. Não está aberta a visitantes."
+
+msgid "Visitors who are not logged in get a \"staging copy\" page (HTTP 503, noindex). Login, the REST API, AJAX, cron and payment notifications keep working. A secret link lets a tester browse as a guest."
+msgstr "Aos visitantes sem sessão iniciada é apresentada uma página de \"cópia de staging\" (HTTP 503, noindex). O início de sessão, a API REST, o AJAX, o cron e as notificações de pagamento continuam a funcionar. Uma ligação secreta permite a quem testa navegar como visitante."
+
+msgid "Login wall for visitors"
+msgstr "Bloqueio de acesso para visitantes"
+
+msgid "Scheduled tasks are held, except WordPress maintenance tasks and this plugin's batches."
+msgstr "As tarefas agendadas estão suspensas, exceto as tarefas de manutenção do WordPress e os lotes deste plugin."
+
+msgid "WP-Cron runs only WordPress maintenance tasks and Action Scheduler runs only this plugin's batches. Every other task (renewals, syncs, follow-up emails, exports) stays queued, without being deleted."
+msgstr "O WP-Cron executa apenas as tarefas de manutenção do WordPress e o Action Scheduler executa apenas os lotes deste plugin. Todas as outras tarefas (renovações, sincronizações, emails de seguimento, exportações) permanecem em fila, sem serem eliminadas."
+
+msgid "Hold scheduled tasks"
+msgstr "Suspender tarefas agendadas"
+
+msgid "environment type now \"%s\""
+msgstr "tipo de ambiente agora \"%s\""
+
+msgid "WP_ENVIRONMENT_TYPE \"staging\" will be added to wp-config.php, for this folder only."
+msgstr "WP_ENVIRONMENT_TYPE \"staging\" vai ser adicionado ao wp-config.php, apenas para esta pasta."
+
+msgid "wp-config.php cannot be written: the lines to add by hand will be shown."
+msgstr "Não é possível escrever no wp-config.php: vão ser apresentadas as linhas a adicionar manualmente."
+
+msgid "wp-config.php already defines WP_ENVIRONMENT_TYPE: it is left as it is."
+msgstr "O wp-config.php já define WP_ENVIRONMENT_TYPE: é mantido como está."
+
+msgid "wp-config.php was not found: the lines to add by hand will be shown."
+msgstr "O wp-config.php não foi encontrado: vão ser apresentadas as linhas a adicionar manualmente."
+
+msgid "wp-config.php cannot be written: remove the Staging Scrambler lines by hand."
+msgstr "Não é possível escrever no wp-config.php: remova manualmente as linhas do Staging Scrambler."
+
+msgid "WP_ENVIRONMENT_TYPE removed from wp-config.php."
+msgstr "WP_ENVIRONMENT_TYPE removido do wp-config.php."
+
+msgid "Add these lines to wp-config.php, above the line that loads wp-settings.php:"
+msgstr "Adicione estas linhas ao wp-config.php, acima da linha que carrega o wp-settings.php:"
+
+msgid "WP_ENVIRONMENT_TYPE \"staging\" added to wp-config.php. It applies from the next request."
+msgstr "WP_ENVIRONMENT_TYPE \"staging\" adicionado ao wp-config.php. Aplica-se a partir do próximo pedido."
+
+msgid "wp-config.php cannot be written."
+msgstr "Não é possível escrever no wp-config.php."
+
+msgid "No place to add the lines was found in wp-config.php."
+msgstr "Não foi encontrado no wp-config.php um local para adicionar as linhas."
+
+msgid "wp-config.php already defines WP_ENVIRONMENT_TYPE (\"%s\"): left as it is."
+msgstr "O wp-config.php já define WP_ENVIRONMENT_TYPE (\"%s\"): é mantido como está."
+
+msgid "wp-config.php already has the block."
+msgstr "O wp-config.php já tem o bloco."
+
+msgid "wp-config.php was not found."
+msgstr "O wp-config.php não foi encontrado."
+
+msgid "Adds WP_ENVIRONMENT_TYPE \"staging\" to wp-config.php, only for this folder, so plugins that check it behave as on a staging site. If wp-config.php cannot be written, shows the lines to add by hand."
+msgstr "Adiciona WP_ENVIRONMENT_TYPE \"staging\" ao wp-config.php, apenas para esta pasta, para que os plugins que o verificam se comportem como num site de staging. Se não for possível escrever no wp-config.php, apresenta as linhas a adicionar manualmente."
+
+msgid "Set the environment type to staging"
+msgstr "Definir o tipo de ambiente como staging"
+
+msgid "Search engines are asked not to index the copy."
+msgstr "É pedido aos motores de pesquisa que não indexem a cópia."
+
+msgid "Asks search engines not to index the copy (noindex on every page, and robots.txt disallows everything), without changing the saved setting."
+msgstr "Pede aos motores de pesquisa que não indexem a cópia (noindex em todas as páginas e um robots.txt que bloqueia tudo), sem alterar a configuração guardada."
+
+msgid "Discourage search engines"
+msgstr "Desencorajar motores de pesquisa"
+
+msgid "on, deactivated: %s"
+msgstr "ativo, desativados: %s"
+
+msgid "Activated %s."
+msgstr "%s ativado."
+
+msgid "%1$s could not be activated: %2$s"
+msgstr "Não foi possível ativar %1$s: %2$s"
+
+msgid "%s is no longer installed: not activated."
+msgstr "%s já não está instalado: não foi ativado."
+
+msgid "Deactivated %s."
+msgstr "%s desativado."
+
+msgid "None of the plugins on the list is active on this site."
+msgstr "Nenhum dos plugins da lista está ativo neste site."
+
+msgid "Deactivate %1$s: %2$s"
+msgstr "Desativar %1$s: %2$s"
+
+msgid "The plugins on the list"
+msgstr "Os plugins da lista"
+
+msgid "Found on this site:"
+msgstr "Encontrados neste site:"
+
+msgid "The %s plugin on the list is not active on this site, so there is nothing to deactivate."
+msgid_plural "None of the %s plugins on the list is active on this site, so there is nothing to deactivate."
+msgstr[0] "A lista tem %s plugin e não está ativo neste site, por isso não há nada para desativar."
+msgstr[1] "Nenhum dos %s plugins da lista está ativo neste site, por isso não há nada para desativar."
+
+msgid "\"%s\" is not an active known plugin. Run the known-plugins command to see them."
+msgstr "\"%s\" não é um plugin conhecido ativo. Execute o comando known-plugins para os ver."
+
+msgid "Deactivates plugins that reach the outside world on their own: newsletters, marketing, invoicing, catalog sync, shipping and backups."
+msgstr "Desativa plugins que comunicam com o exterior por si próprios: newsletters, marketing, faturação, sincronização de catálogo, envios e cópias de segurança."
+
+msgid "Deactivate known plugins"
+msgstr "Desativar plugins conhecidos"
+
+msgid "on, %d message logged"
+msgid_plural "on, %d messages logged"
+msgstr[0] "ativo, %d mensagem registada"
+msgstr[1] "ativo, %d mensagens registadas"
+
+msgid "Warning: wp_mail() is replaced by %s. Messages it sends through PHPMailer are stopped, but anything it sends another way is not."
+msgstr "Atenção: a função wp_mail() é substituída por %s. As mensagens que envia através do PHPMailer são bloqueadas, mas o que enviar de outra forma não é."
+
+msgid "wp_mail() will send nothing and log every message."
+msgstr "A função wp_mail() não vai enviar nada e vai registar todas as mensagens."
+
+msgid "WordPress sends no email: every message is logged instead, with its recipients and subject."
+msgstr "O WordPress não envia nenhum email: todas as mensagens são registadas, com os destinatários e o assunto."
+
+msgid "Block email"
+msgstr "Bloquear email"
+
+msgid "Order meta keys that were not changed (orders that have each):"
+msgstr "Chaves de metadados de encomenda que não foram alteradas (número de encomendas que tem cada uma):"
+
+msgid "Original emails are still in %s place:"
+msgid_plural "Original emails are still in %s places:"
+msgstr[0] "Os emails originais ainda estão em %s local:"
+msgstr[1] "Os emails originais ainda estão em %s locais:"
+
+msgid "The %s original email was not found anywhere."
+msgid_plural "None of the %s original emails was found anywhere."
+msgstr[0] "Foi procurado %s email original e não foi encontrado em lado nenhum."
+msgstr[1] "Foram procurados %s emails originais e nenhum foi encontrado."
+
+msgid "Searched %1$s rows with an email in %2$s table."
+msgid_plural "Searched %1$s rows with an email in %2$s tables."
+msgstr[0] "Foram pesquisadas %1$s linhas com email em %2$s tabela."
+msgstr[1] "Foram pesquisadas %1$s linhas com email em %2$s tabelas."
+
+msgid "Kept: %d staff account, with its orders and comments:"
+msgid_plural "Kept: %d staff accounts, with their orders and comments:"
+msgstr[0] "Mantida: %d conta da equipa, com as respetivas encomendas e comentários:"
+msgstr[1] "Mantidas: %d contas da equipa, com as respetivas encomendas e comentários:"
+
+msgid "Action Scheduler is not available, so the job cannot run in the background. Run it with WP-CLI: wp nakedcat-staging-scrambler run --resume"
+msgstr "O Action Scheduler não está disponível, por isso a tarefa não pode ser executada em segundo plano. Execute-a com o WP-CLI: wp nakedcat-staging-scrambler run --resume"
+
+msgid "Started."
+msgstr "Iniciado."
+
+msgid "Started in the background. Progress is shown below."
+msgstr "Iniciado em segundo plano. O progresso é apresentado abaixo."
+
+msgid "Run a dry run with the same tools first: some selected tools cannot be undone, and the dry run shows what they will change."
+msgstr "Execute primeiro uma simulação com as mesmas ferramentas: algumas das ferramentas selecionadas não podem ser anuladas, e a simulação mostra o que vão alterar."
+
+msgid "A scrambling job has not finished yet. Resume or stop it first."
+msgstr "Uma tarefa de mascaramento ainda não terminou. Retome-a ou pare-a primeiro."
+
+msgid "Confirm that a backup of this copy exists: some selected tools cannot be undone."
+msgstr "Confirme que existe uma cópia de segurança deste site: algumas das ferramentas selecionadas não podem ser anuladas."
+
+msgid "Type this copy's address, %s, to confirm."
+msgstr "Escreva o endereço desta cópia, %s, para confirmar."
+
+msgid "%1$s cannot be used: %2$s"
+msgstr "Não é possível usar %1$s: %2$s"
+
+msgid "Select at least one tool."
+msgstr "Selecione pelo menos uma ferramenta."
+
+msgid "Staging: NOT protected"
+msgstr "Staging: NÃO protegido"
+
+msgid "Staging: protected"
+msgstr "Staging: protegido"
+
+msgid "Request to the production website blocked by Staging Scrambler."
+msgstr "Pedido ao site de produção bloqueado pelo Staging Scrambler."
+
+msgid "Staging Scrambler needs WooCommerce %1$s or newer (this install has %2$s) and does nothing until WooCommerce is updated."
+msgstr "O Staging Scrambler precisa do WooCommerce %1$s ou mais recente (esta instalação tem a versão %2$s) e não faz nada até o WooCommerce ser atualizado."
+
+msgid "Staging Scrambler does not support multisite installs and does nothing on this one."
+msgstr "O Staging Scrambler não suporta instalações multissite e não faz nada nesta."
+
+msgid "%1$s%2$s of %3$s %4$s changed, %5$s kept"
+msgstr "%1$s%2$s de %3$s %4$s alterados, %5$s mantidos"
+
+msgid "%1$s%2$s customer sessions deleted"
+msgstr "%1$s%2$s sessões de clientes eliminadas"
+
+msgid "final report: tables searched for original emails"
+msgstr "relatório final: tabelas pesquisadas à procura de emails originais"
+
+msgid "The production address cannot be this copy's address."
+msgstr "O endereço de produção não pode ser o endereço desta cópia."
+
+msgid "Enter the address of the production website."
+msgstr "Indique o endereço do site de produção."
+
+msgid "This is the production address."
+msgstr "Este é o endereço de produção."
+
+msgid "WP_ENVIRONMENT_TYPE is set to \"production\" on this install."
+msgstr "O WP_ENVIRONMENT_TYPE está definido como \"production\" nesta instalação."
+
+msgid "Multisite installs are not supported."
+msgstr "As instalações multissite não são suportadas."
+
+msgid "Guards: NOT acting, this copy was not confirmed yet."
+msgstr "Proteções: INATIVAS, esta cópia ainda não foi confirmada."
+
+msgid "Guards: NOT acting, this copy was confirmed at another address or folder. Run again to confirm it here."
+msgstr "Proteções: INATIVAS, esta cópia foi confirmada noutro endereço ou pasta. Execute novamente para confirmá-la aqui."
+
+msgid "Guards: acting on this copy."
+msgstr "Proteções: ativas nesta cópia."
+
+msgid "not set"
+msgstr "não definido"
+
+msgid "Production:"
+msgstr "Produção:"
+
+msgid "This copy:"
+msgstr "Esta cópia:"
+
+msgid "None of the known plugins is active."
+msgstr "Nenhum dos plugins conhecidos está ativo."
+
+msgid "Restored."
+msgstr "Reposto."
+
+msgid "Some tools were not restored: see above."
+msgstr "Algumas ferramentas não foram repostas: ver acima."
+
+msgid "Restore the copy? Email, payments, scheduled tasks and the deactivated plugins will act on the outside world again."
+msgstr "Repor a cópia? O email, os pagamentos, as tarefas agendadas e os plugins desativados vão voltar a comunicar com o exterior."
+
+msgid "\"%s\" cannot be undone."
+msgstr "\"%s\" não pode ser anulado."
+
+msgid "Last: %1$s on %2$s from %3$s by %4$s"
+msgstr "Última ação: %1$s em %2$s, a partir de %3$s, por %4$s"
+
+msgid "Last scrambling report, %s:"
+msgstr "Último relatório de mascaramento, %s:"
+
+msgid "Scrambling job: %s"
+msgstr "Tarefa de mascaramento: %s"
+
+msgid "The job did not finish (another batch may be running). Check with the status command, or run again with --resume."
+msgstr "A tarefa não terminou (pode estar outro lote em execução). Verifique com o comando status, ou execute novamente com --resume."
+
+msgid "Run again with --resume to go on from where it stopped."
+msgstr "Execute novamente com --resume para continuar a partir de onde parou."
+
+msgid "Scrambling:"
+msgstr "Mascaramento:"
+
+msgid "Done. Guards act from the next request."
+msgstr "Concluído. As proteções atuam a partir do próximo pedido."
+
+msgid "Some tools did not finish: see above."
+msgstr "Algumas ferramentas não terminaram: ver acima."
+
+msgid "This copy's address looks like a live website's address (a domain with no subdomain)."
+msgstr "O endereço desta cópia parece o de um site em produção (um domínio sem subdomínio)."
+
+msgid "The tools will refuse to run."
+msgstr "As ferramentas vão recusar-se a funcionar."
+
+msgid "Unknown tool \"%s\"."
+msgstr "Ferramenta desconhecida \"%s\"."
+
+msgid "This copy is not confirmed here. Run again with --confirm-url, or stop the job."
+msgstr "Esta cópia não está confirmada aqui. Execute novamente com --confirm-url, ou pare a tarefa."
+
+msgid "There is no unfinished scrambling job."
+msgstr "Não existe nenhuma tarefa de mascaramento por terminar."
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Tick the box to confirm the restore."
+msgstr "Marque a caixa para confirmar a reposição."
+
+msgid "Job stopped. What was scrambled stays scrambled."
+msgstr "Tarefa parada. O que foi mascarado mantém-se mascarado."
+
+msgid "Tick the box to confirm stopping the job."
+msgstr "Marque a caixa para confirmar a paragem da tarefa."
+
+msgid "The job could not be resumed."
+msgstr "Não foi possível retomar a tarefa."
+
+msgid "The job goes on in the background."
+msgstr "A tarefa continua em segundo plano."
+
+msgid "You are not allowed to do this."
+msgstr "Não tem permissão para fazer isto."
+
+msgid "Confirm this copy"
+msgstr "Confirmar esta cópia"
+
+msgid "Staging Scrambler: this copy was confirmed at another address or folder, so email, payments and the other guards are NOT acting here."
+msgstr "Staging Scrambler: esta cópia foi confirmada noutro endereço ou pasta, por isso o email, os pagamentos e as outras proteções NÃO estão a atuar aqui."
+
+msgid "Tools"
+msgstr "Ferramentas"
+
+msgid "https://nakedcatplugins.com"
+msgstr "https://nakedcatplugins.com"
+
+msgid "Naked Cat Plugins (by Webdados)"
+msgstr "Naked Cat Plugins (by Webdados)"
+
+msgid "Makes a staging copy safe to work on, by people or AI assistants: customers' personal data is replaced with obviously fake values, and the copy can no longer email customers, take real payments or send data to other services."
+msgstr "Torna uma cópia de staging segura para trabalhar, por pessoas ou assistentes de IA: os dados pessoais dos clientes são substituídos por valores claramente falsos, e a cópia deixa de poder enviar emails a clientes, receber pagamentos reais ou enviar dados para outros serviços."
+
+msgid "https://github.com/Naked-Cat-Plugins/staging-scrambler"
+msgstr "https://github.com/Naked-Cat-Plugins/staging-scrambler"
+
+msgid "Staging Scrambler"
+msgstr "Staging Scrambler"

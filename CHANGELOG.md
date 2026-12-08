@@ -1,5 +1,8 @@
 # Changelog
 
+#### TBA
+* [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
+
 #### 0.1 - 2026-12-08
 * [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched
 * [NEW] Stop a staging copy from reaching the outside world: email blocked and logged, payment gateways in test mode or hidden, scheduled tasks held, known plugins deactivated, search engines discouraged, and a login wall for visitors with a bypass link for testers

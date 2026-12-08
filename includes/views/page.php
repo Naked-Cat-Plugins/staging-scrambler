@@ -229,7 +229,7 @@ $nss_any_on     = (bool) array_filter(
 				<th scope="row"><label for="nss-production-url"><?php esc_html_e( 'Production address', 'nakedcat-staging-scrambler' ); ?></label></th>
 				<td>
 					<input type="text" class="regular-text code" id="nss-production-url" name="nakedcat_staging_scrambler[production_url]" value="<?php echo esc_attr( $nss_production ); ?>" placeholder="example.com">
-					<p class="description"><?php esc_html_e( 'The address of the live website this copy was made from. The tools refuse to run there, and requests from this copy to it are blocked.', 'nakedcat-staging-scrambler' ); ?></p>
+					<p class="description"><?php esc_html_e( 'The address of the live website this copy was made from. Requests from this copy to it are blocked, and if this database is later used at that address, the tools refuse to run there.', 'nakedcat-staging-scrambler' ); ?></p>
 				</td>
 			</tr>
 			<tr>

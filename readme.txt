@@ -45,7 +45,7 @@ These guards only act at the address where the copy was confirmed. If the databa
 
 = Safe by design =
 
-* The tools refuse to run at the production website’s address.
+* The production website’s address is asked for on the first run. If the database is later used there (copied back by mistake, for example), the tools refuse to run.
 * The scrambling cannot be undone, so it needs a dry run first, the copy’s address typed to confirm, and a confirmed backup.
 * Everything else is undone with Restore.
 
@@ -61,7 +61,7 @@ Names of other people typed in free text (order notes, comments) cannot be detec
 
 = Can I install it on the production website? =
 
-No. Install it on the staging copy only. The tools refuse to run at the production address, but the plugin has no reason to be on a live website.
+No. Install it on the staging copy only. If the copy’s database is later used at the production address, the tools refuse to run there, but the plugin has no reason to be on a live website.
 
 = Can the scrambling be undone? =
 
@@ -72,6 +72,9 @@ No. Make a backup of the copy before running it. The other tools are undone with
 No. Accounts that can edit posts or manage WooCommerce are kept, with their orders and comments, and the dry run lists them.
 
 == Changelog ==
+
+= TBA =
+* [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
 
 = 0.1 - 2026-12-08 =
 * [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched

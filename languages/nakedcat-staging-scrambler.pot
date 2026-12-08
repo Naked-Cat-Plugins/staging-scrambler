@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-08T12:51:55+00:00\n"
+"POT-Creation-Date: 2026-12-08T13:33:27+00:00\n"
 "Project-Id-Version: Staging Scrambler 0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nakedcat-staging-scrambler\n"
 "X-Domain: nakedcat-staging-scrambler\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: nakedcat-staging-scrambler.php:5
-msgid "Makes a staging copy safe to work on: scrambles personal data so it cannot be recognized, while keeping it consistent, and stops the copy from reaching customers, payment providers and other services."
+msgid "Makes a staging copy safe to work on, by people or AI assistants: customers' personal data is replaced with obviously fake values, and the copy can no longer email customers, take real payments or send data to other services."
 msgstr ""
 
 #. Author of the plugin
@@ -876,7 +876,7 @@ msgid "This copy's address looks like a live website's address (a domain with no
 msgstr ""
 
 #: includes/views/page.php:232
-msgid "The address of the live website this copy was made from. The tools refuse to run there, and requests from this copy to it are blocked."
+msgid "The address of the live website this copy was made from. Requests from this copy to it are blocked, and if this database is later used at that address, the tools refuse to run there."
 msgstr ""
 
 #: includes/views/page.php:236

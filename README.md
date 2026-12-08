@@ -57,7 +57,7 @@ Requests from the copy to the production website are blocked as well, so webhook
 
 ## Safety
 
-- **The production address** is asked for on the first run. The tools refuse to run at that address.
+- **The production address** is asked for on the first run. If this database is later used at that address (copied back to production by mistake, for example), the tools refuse to run there and the guards stay off.
 - **The tools that cannot be undone** need, every time: a dry run of the same tools in the last day, the copy's address typed to confirm, and a confirmed backup.
 - An explicit `WP_ENVIRONMENT_TYPE` of `production` always refuses. Multisite installs are refused.
 - No address is stored in plain text, except the production address for display.
