@@ -1,0 +1,12 @@
+{
+	"name": "nakedcat-staging-scrambler",
+	"private": true,
+	"description": "Development tools for Staging Scrambler. Not part of the plugin.",
+	"license": "GPL-3.0-or-later",
+	"scripts": {
+		"make-pot": "wp i18n make-pot . languages/nakedcat-staging-scrambler.pot --slug=nakedcat-staging-scrambler --domain=nakedcat-staging-scrambler --exclude=node_modules,vendor,tests,specs"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.61.0"
+	}
+}

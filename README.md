@@ -1,0 +1,151 @@
+# Staging Scrambler
+
+Makes a staging copy of a WordPress or WooCommerce site safe to work on. Run it before anyone works on the copy, especially before you let an AI assistant in: customers' personal data is replaced with values that are obviously fake, and the copy can no longer email customers, take real payments or send data to other services.
+
+Install it **on the staging copy only**, never on the production website.
+
+## What it does
+
+One **Run** with a list of tools. Each tool is a checkbox in **Tools > Staging Scrambler** and a value of `--tools` in WP-CLI, with the same ID.
+
+| Tool | ID | Undo | On by default |
+|---|---|---|---|
+| Scramble users and orders | `scramble-users-orders` | No | Yes |
+| Scramble comments and reviews | `scramble-comments` | No | Yes |
+| Block email | `block-email` | Restore | Yes |
+| Payment gateways in test mode or hidden | `payments` | Restore | Yes |
+| Hold scheduled tasks | `hold-scheduled-tasks` | Restore | Yes |
+| Deactivate known plugins | `deactivate-plugins` | Restore | Yes |
+| Discourage search engines | `discourage-search` | Restore | Yes |
+| Login wall for visitors | `login-wall` | Restore | Yes |
+| Set `WP_ENVIRONMENT_TYPE` to staging | `environment-type` | Restore | Yes |
+
+### Scramble users and orders
+
+Every customer account and order gets fake values for first and last name, company, street address lines, email and phone. **City, state, postcode and country are kept**, because they drive shipping and tax.
+
+- **Consistent:** the same original value always gets the same fake value within a run (an HMAC with a key made for the run and deleted at the end). An account, its orders, their notes and its reviews keep matching.
+- **Visibly fake:** nobody can mistake a scrambled value for a real person's data. Names become `First-3F9A Last-7B2E` (or `Name-C41D` when the name comes in one field), street lines `Street-5E0B 142` and `Apt-12`, companies `Company 3F9A1C`.
+- **Fake emails** look like `u-1a2b3c4d5e6f@example.invalid`. The `.invalid` domain can never receive mail.
+- **Phone numbers** keep their length, punctuation and country prefix.
+- **Accounts:** login, nicename, display name, nickname, website and biography are replaced. Every customer gets the same unusable password, so nobody can log in to the copy with a real password. Login sessions and saved payment methods are deleted.
+- **Orders,** in both storages (posts and HPOS, including the addresses table and the address search index): IP address and browser are removed. The note the customer wrote at checkout is replaced with `[customer note removed]` (or kept and cleaned, see below).
+- **Order notes** keep their text. The exact values of that order (name, email, phone, address) are replaced with the same fake values the order got, then any email, international phone number and IBAN.
+- **Also:** the WooCommerce customer lookup table, download permissions, the IP addresses in the download log, WooCommerce sessions, and the recipients in this plugin's own log of blocked emails.
+- **Known plugins' own tables,** such as MailPoet's subscribers, get the same fake values as the accounts, whether the plugin is active or not. They are listed with the plugin in [`data/known-plugins.php`](data/known-plugins.php).
+- **Staff is never touched:** anyone with `edit_posts` or `manage_woocommerce`, plus their orders and comments. There is no option to include them. The dry run lists who is kept.
+
+Everything is written with direct database queries, never through the WooCommerce order classes, so no hook fires that would send a scrambled order to an outside service.
+
+### Scramble comments and reviews
+
+Author name, email, IP address, browser and website. The text is kept. A comment left by a customer account gets the same fake name as the account. Order notes, pingbacks and system comments are left alone.
+
+### The guards
+
+These act while the plugin is active, **only at the address and folder where the copy was confirmed**. If the database is later used at another address (pushed back to production, for example), they switch themselves off and the screen asks for confirmation again. They override settings when they are read and never save them, so Restore has very little to undo.
+
+- **Block email:** `wp_mail()` sends nothing and the last 100 messages are logged on the screen. Plugins that replace `wp_mail()` are named there. Plugins that send through their own service are handled by Deactivate known plugins.
+- **Payments:** each active online gateway is put in **test mode** (only gateways listed in `data/known-gateways.php`), **hidden** (the default for any other gateway) or **left on**. Bank transfer, cheque and cash on delivery are not touched. WooCommerce Subscriptions runs in staging mode, so no renewal charges a real card, and WooCommerce webhooks are not delivered.
+- **Hold scheduled tasks:** WP-Cron and Action Scheduler run only WordPress maintenance tasks and this plugin's own batches. Everything else stays queued; nothing is deleted.
+- **Deactivate known plugins:** newsletters, marketing, invoicing, shipping and sync plugins that would act on real customers or services. The list lives in [`data/known-plugins.php`](data/known-plugins.php); only the ones active on the copy are shown.
+- **Discourage search engines:** the copy reads as not public, sends `noindex`, and its robots.txt disallows everything.
+- **Login wall:** visitors who are not logged in get a 503 page with `noindex`. Login, cron, REST, admin-ajax and payment callbacks (`?wc-api=`) are let through. A secret bypass link sets a cookie so a tester can browse as a guest, for example to test guest checkout. Page caches are purged when the wall goes up or down.
+- **Environment type:** adds `WP_ENVIRONMENT_TYPE` `staging` to `wp-config.php`, wrapped in a check on the copy's own folder, so a `wp-config.php` copied to production does nothing. If the file cannot be written, the screen shows the lines to add by hand.
+
+Requests from the copy to the production website are blocked as well, so webhooks or API calls cannot reach it.
+
+## Safety
+
+- **The production address** is asked for on the first run. The tools refuse to run at that address.
+- **The tools that cannot be undone** need, every time: a dry run of the same tools in the last day, the copy's address typed to confirm, and a confirmed backup.
+- An explicit `WP_ENVIRONMENT_TYPE` of `production` always refuses. Multisite installs are refused.
+- No address is stored in plain text, except the production address for display.
+
+## Using it
+
+### wp-admin
+
+**Tools > Staging Scrambler**: choose the tools and their options, enter the production address, click **Dry run**, then type the copy's address, confirm the backup and click **Run**. The scrambling runs in the background through Action Scheduler, in batches, with retries; the page shows the progress and reloads itself until it is done. A job stopped by an error can be resumed from where it stopped.
+
+**Restore** switches every guard off, activates the plugins that were deactivated and removes the `wp-config.php` lines.
+
+### WP-CLI
+
+```bash
+# See what a run would do, and who is kept.
+wp nakedcat-staging-scrambler run --dry-run
+
+# Run the default tools.
+wp nakedcat-staging-scrambler run --confirm-url=staging.example.com --production-url=example.com --backup-confirmed
+
+# Only the guards, leaving the data as it is.
+wp nakedcat-staging-scrambler run --skip=scramble-users-orders,scramble-comments --confirm-url=staging.example.com
+
+# Choices per gateway and per plugin.
+wp nakedcat-staging-scrambler run --tools=payments --gateways=stripe:test,my_gateway:hide --confirm-url=staging.example.com
+wp nakedcat-staging-scrambler run --tools=deactivate-plugins --deactivate=mailpoet,facebook-for-woocommerce --confirm-url=staging.example.com
+
+# Go on with a job that was interrupted, or stop it.
+wp nakedcat-staging-scrambler run --resume
+wp nakedcat-staging-scrambler run --stop
+
+# What is on, the job's progress and the last report.
+wp nakedcat-staging-scrambler status
+wp nakedcat-staging-scrambler status --format=json
+
+# Undo the guards.
+wp nakedcat-staging-scrambler restore
+
+# Which known plugins are active here.
+wp nakedcat-staging-scrambler known-plugins
+```
+
+`wp help nakedcat-staging-scrambler run` documents every argument.
+
+## The final report
+
+After the scrambling, every table of the site, plugin tables included, is searched for original emails that survived. The emails are compared by their hashes, so no email is ever printed. The report lists how many were found in each table and column, and the order meta keys nothing changed, so you can decide what else to scramble (see `nakedcat_staging_scrambler_order_meta` below).
+
+## Limits
+
+- **Names of other people typed in free text** (order notes, comments) cannot be detected and are kept.
+- **Plugins that keep personal data in their own tables** are only scrambled when their tables are on the known plugins list. The final report shows where original emails are still found.
+- **Country-specific identifiers** (tax numbers, national phone formats) are not replaced in notes unless you add a pattern for them.
+
+## Filters
+
+| Filter | What it changes |
+|---|---|
+| `nakedcat_staging_scrambler_staff_capabilities` | Capabilities that make an account staff (default `edit_posts`, `manage_woocommerce`) |
+| `nakedcat_staging_scrambler_is_staff` | Whether one user is staff |
+| `nakedcat_staging_scrambler_order_meta` | Extra order meta to scramble: `meta_key => kind` (`email`, `first_name`, `last_name`, `full_name`, `company`, `street`, `address_2`, `phone`, `text`, `remove`) |
+| `nakedcat_staging_scrambler_note_patterns` | Patterns replaced in order notes, e.g. a tax number format |
+| `nakedcat_staging_scrambler_skipped_comment_types` | Comment types never scrambled |
+| `nakedcat_staging_scrambler_batch_size` | Rows per batch (default 100) |
+| `nakedcat_staging_scrambler_report_tables` | Tables the final report searches |
+| `nakedcat_staging_scrambler_known_plugins` | The known plugins list |
+| `nakedcat_staging_scrambler_known_gateways` | Gateways with a test mode, and how to switch it on |
+| `nakedcat_staging_scrambler_offline_gateways` | Gateways never touched (default `bacs`, `cheque`, `cod`) |
+| `nakedcat_staging_scrambler_allowed_cron_hooks` | WP-Cron hooks that keep running |
+| `nakedcat_staging_scrambler_login_wall_passes` | Whether a request passes the login wall |
+| `nakedcat_staging_scrambler_allow_production_request` | Whether a request to the production website is allowed |
+| `nakedcat_staging_scrambler_config_file` | The `wp-config.php` the environment type is written to |
+| `nakedcat_staging_scrambler_fingerprint_path` | The folder that identifies the copy |
+| `nakedcat_staging_scrambler_armed` | Whether the guards act |
+| `nakedcat_staging_scrambler_scope` | Limits the scrambling to given records (used by the tests) |
+| `nakedcat_staging_scrambler_tools` | The tools; another plugin can add its own |
+
+Action `nakedcat_staging_scrambler_purge_page_caches` fires when the login wall goes up or down, for page caches the plugin does not know.
+
+## Contributing
+
+The known plugins and known gateways lists are meant to grow. To add one, open a pull request with an entry in [`data/known-plugins.php`](data/known-plugins.php) or [`data/known-gateways.php`](data/known-gateways.php): the plugin folder, its name, a category, why it should be deactivated on a staging copy, and whether it is selected by default. If the plugin keeps personal data in its own tables, add them too, with the columns to scramble: the file's header explains the format.
+
+## Requirements
+
+WordPress 6.9 or newer, PHP 7.4 or newer, and WooCommerce 8.2 or newer when WooCommerce is active. Single-site installs only.
+
+## License
+
+GPLv3 or later. Bundles [Action Scheduler](https://actionscheduler.org/) (GPLv3).

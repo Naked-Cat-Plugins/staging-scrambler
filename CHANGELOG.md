@@ -1,0 +1,7 @@
+# Changelog
+
+#### 0.1 - 2026-12-08
+* [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched
+* [NEW] Stop a staging copy from reaching the outside world: email blocked and logged, payment gateways in test mode or hidden, scheduled tasks held, known plugins deactivated, search engines discouraged, and a login wall for visitors with a bypass link for testers
+* [NEW] Run from Tools > Staging Scrambler or with WP-CLI, with a dry run, a final report of any customer email still found in the database, and Restore for everything that can be undone
+* [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.4.0-beta.1

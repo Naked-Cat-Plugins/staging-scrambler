@@ -1,0 +1,24 @@
+# Operating system files
+*.DS_Store*
+*__MACOSX*
+
+# Tooling files
+*.git*
+*.github*
+*.claude*
+*.distignore*
+*.gitignore*
+*phpcs.xml*
+*node_modules*
+*package.json*
+*package-lock.json*
+*playwright.config.js*
+*phpunit.xml.dist*
+*.phpunit.cache*
+tests
+specs
+test-results
+
+# Documentation for developers (AGENTS.md ships: agents working on a copy read it there)
+README.md
+CHANGELOG.md

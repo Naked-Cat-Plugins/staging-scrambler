@@ -1,0 +1,959 @@
+# Copyright (C) 2026 Naked Cat Plugins (by Webdados)
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-08T12:51:55+00:00\n"
+"Project-Id-Version: Staging Scrambler 0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nakedcat-staging-scrambler\n"
+"X-Domain: nakedcat-staging-scrambler\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: nakedcat-staging-scrambler.php:3
+#: includes/class-admin.php:53
+#: includes/class-admin.php:54
+#: includes/views/page.php:39
+msgid "Staging Scrambler"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: nakedcat-staging-scrambler.php:4
+msgid "https://github.com/Naked-Cat-Plugins/staging-scrambler"
+msgstr ""
+
+#. Description of the plugin
+#: nakedcat-staging-scrambler.php:5
+msgid "Makes a staging copy safe to work on: scrambles personal data so it cannot be recognized, while keeping it consistent, and stops the copy from reaching customers, payment providers and other services."
+msgstr ""
+
+#. Author of the plugin
+#: nakedcat-staging-scrambler.php:7
+msgid "Naked Cat Plugins (by Webdados)"
+msgstr ""
+
+#. Author URI of the plugin
+#: nakedcat-staging-scrambler.php:8
+msgid "https://nakedcatplugins.com"
+msgstr ""
+
+#: includes/class-admin.php:68
+#: includes/views/page.php:192
+msgid "Tools"
+msgstr ""
+
+#: includes/class-admin.php:94
+msgid "Staging Scrambler: this copy was confirmed at another address or folder, so email, payments and the other guards are NOT acting here."
+msgstr ""
+
+#: includes/class-admin.php:96
+msgid "Confirm this copy"
+msgstr ""
+
+#: includes/class-admin.php:114
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "The job goes on in the background."
+msgstr ""
+
+#: includes/class-admin.php:126
+msgid "The job could not be resumed."
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "Tick the box to confirm stopping the job."
+msgstr ""
+
+#: includes/class-admin.php:133
+#: includes/class-cli.php:149
+msgid "Job stopped. What was scrambled stays scrambled."
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Tick the box to confirm the restore."
+msgstr ""
+
+#: includes/class-admin.php:208
+msgid "Copy"
+msgstr ""
+
+#: includes/class-cli.php:145
+#: includes/class-cli.php:154
+msgid "There is no unfinished scrambling job."
+msgstr ""
+
+#: includes/class-cli.php:158
+msgid "This copy is not confirmed here. Run again with --confirm-url, or stop the job."
+msgstr ""
+
+#. translators: %s: tool ID
+#: includes/class-cli.php:174
+#: includes/class-cli.php:385
+#: includes/class-runner.php:78
+#, php-format
+msgid "Unknown tool \"%s\"."
+msgstr ""
+
+#: includes/class-cli.php:196
+msgid "The tools will refuse to run."
+msgstr ""
+
+#: includes/class-cli.php:216
+msgid "This copy's address looks like a live website's address (a domain with no subdomain)."
+msgstr ""
+
+#: includes/class-cli.php:220
+msgid "Some tools did not finish: see above."
+msgstr ""
+
+#: includes/class-cli.php:227
+#: includes/class-cli.php:259
+msgid "Done. Guards act from the next request."
+msgstr ""
+
+#: includes/class-cli.php:244
+msgid "Scrambling:"
+msgstr ""
+
+#: includes/class-cli.php:248
+msgid "Run again with --resume to go on from where it stopped."
+msgstr ""
+
+#: includes/class-cli.php:252
+msgid "The job did not finish (another batch may be running). Check with the status command, or run again with --resume."
+msgstr ""
+
+#. translators: %s: job status
+#: includes/class-cli.php:327
+#, php-format
+msgid "Scrambling job: %s"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-cli.php:335
+#, php-format
+msgid "Last scrambling report, %s:"
+msgstr ""
+
+#. translators: 1: run or restore, 2: date, 3: source, 4: user
+#: includes/class-cli.php:345
+#, php-format
+msgid "Last: %1$s on %2$s from %3$s by %4$s"
+msgstr ""
+
+#. translators: %s: tool ID
+#: includes/class-cli.php:390
+#, php-format
+msgid "\"%s\" cannot be undone."
+msgstr ""
+
+#: includes/class-cli.php:395
+msgid "Restore the copy? Email, payments, scheduled tasks and the deactivated plugins will act on the outside world again."
+msgstr ""
+
+#: includes/class-cli.php:398
+msgid "Some tools were not restored: see above."
+msgstr ""
+
+#: includes/class-cli.php:401
+msgid "Restored."
+msgstr ""
+
+#: includes/class-cli.php:452
+msgid "None of the known plugins is active."
+msgstr ""
+
+#: includes/class-cli.php:490
+msgid "This copy:"
+msgstr ""
+
+#: includes/class-cli.php:491
+msgid "Production:"
+msgstr ""
+
+#: includes/class-cli.php:491
+#: includes/views/page.php:165
+msgid "not set"
+msgstr ""
+
+#: includes/class-cli.php:493
+msgid "Guards: acting on this copy."
+msgstr ""
+
+#: includes/class-cli.php:495
+msgid "Guards: NOT acting, this copy was confirmed at another address or folder. Run again to confirm it here."
+msgstr ""
+
+#: includes/class-cli.php:497
+msgid "Guards: NOT acting, this copy was not confirmed yet."
+msgstr ""
+
+#: includes/class-environment.php:178
+msgid "Multisite installs are not supported."
+msgstr ""
+
+#: includes/class-environment.php:181
+msgid "WP_ENVIRONMENT_TYPE is set to \"production\" on this install."
+msgstr ""
+
+#: includes/class-environment.php:184
+msgid "This is the production address."
+msgstr ""
+
+#: includes/class-environment.php:306
+#: includes/class-runner.php:97
+msgid "Enter the address of the production website."
+msgstr ""
+
+#: includes/class-environment.php:310
+msgid "The production address cannot be this copy's address."
+msgstr ""
+
+#: includes/class-job.php:134
+msgid "final report: tables searched for original emails"
+msgstr ""
+
+#. translators: 1: done or in progress mark, 2: number of sessions
+#: includes/class-job.php:423
+#, php-format
+msgid "%1$s%2$s customer sessions deleted"
+msgstr ""
+
+#. translators: 1: done or in progress mark, 2: rows changed, 3: rows in total, 4: what they are, 5: rows kept
+#: includes/class-job.php:431
+#, php-format
+msgid "%1$s%2$s of %3$s %4$s changed, %5$s kept"
+msgstr ""
+
+#: includes/class-plugin.php:58
+msgid "Staging Scrambler does not support multisite installs and does nothing on this one."
+msgstr ""
+
+#. translators: 1: required WooCommerce version, 2: installed WooCommerce version
+#: includes/class-plugin.php:63
+#, php-format
+msgid "Staging Scrambler needs WooCommerce %1$s or newer (this install has %2$s) and does nothing until WooCommerce is updated."
+msgstr ""
+
+#: includes/class-plugin.php:183
+msgid "Request to the production website blocked by Staging Scrambler."
+msgstr ""
+
+#: includes/class-plugin.php:211
+msgid "Staging: protected"
+msgstr ""
+
+#: includes/class-plugin.php:214
+msgid "Staging: NOT protected"
+msgstr ""
+
+#: includes/class-runner.php:71
+msgid "Select at least one tool."
+msgstr ""
+
+#. translators: 1: tool name, 2: reason
+#: includes/class-runner.php:84
+#, php-format
+msgid "%1$s cannot be used: %2$s"
+msgstr ""
+
+#. translators: %s: this copy's address
+#: includes/class-runner.php:101
+#, php-format
+msgid "Type this copy's address, %s, to confirm."
+msgstr ""
+
+#: includes/class-runner.php:105
+msgid "Confirm that a backup of this copy exists: some selected tools cannot be undone."
+msgstr ""
+
+#: includes/class-runner.php:108
+msgid "A scrambling job has not finished yet. Resume or stop it first."
+msgstr ""
+
+#: includes/class-runner.php:111
+msgid "Run a dry run with the same tools first: some selected tools cannot be undone, and the dry run shows what they will change."
+msgstr ""
+
+#: includes/class-runner.php:201
+msgid "Started in the background. Progress is shown below."
+msgstr ""
+
+#: includes/class-runner.php:201
+msgid "Started."
+msgstr ""
+
+#: includes/class-runner.php:202
+msgid "Action Scheduler is not available, so the job cannot run in the background. Run it with WP-CLI: wp nakedcat-staging-scrambler run --resume"
+msgstr ""
+
+#. translators: %d: number of accounts
+#: includes/class-staff.php:139
+#, php-format
+msgid "Kept: %d staff account, with its orders and comments:"
+msgid_plural "Kept: %d staff accounts, with their orders and comments:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: rows searched, 2: tables
+#: includes/class-survivor-report.php:251
+#, php-format
+msgid "Searched %1$s rows with an email in %2$s table."
+msgid_plural "Searched %1$s rows with an email in %2$s tables."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of emails
+#: includes/class-survivor-report.php:254
+#, php-format
+msgid "The %s original email was not found anywhere."
+msgid_plural "None of the %s original emails was found anywhere."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of places
+#: includes/class-survivor-report.php:257
+#, php-format
+msgid "Original emails are still in %s place:"
+msgid_plural "Original emails are still in %s places:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-survivor-report.php:265
+msgid "Order meta keys that were not changed (orders that have each):"
+msgstr ""
+
+#: includes/tools/class-block-email.php:44
+msgid "Block email"
+msgstr ""
+
+#: includes/tools/class-block-email.php:51
+msgid "WordPress sends no email: every message is logged instead, with its recipients and subject."
+msgstr ""
+
+#: includes/tools/class-block-email.php:167
+msgid "wp_mail() will send nothing and log every message."
+msgstr ""
+
+#. translators: %s: file
+#: includes/tools/class-block-email.php:171
+#, php-format
+msgid "Warning: wp_mail() is replaced by %s. Messages it sends through PHPMailer are stopped, but anything it sends another way is not."
+msgstr ""
+
+#. translators: %d: number of messages
+#: includes/tools/class-block-email.php:184
+#, php-format
+msgid "on, %d message logged"
+msgid_plural "on, %d messages logged"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/tools/class-deactivate-plugins.php:33
+msgid "Deactivate known plugins"
+msgstr ""
+
+#: includes/tools/class-deactivate-plugins.php:40
+msgid "Deactivates plugins that reach the outside world on their own: newsletters, marketing, invoicing, catalog sync, shipping and backups."
+msgstr ""
+
+#. translators: %s: plugin folder
+#: includes/tools/class-deactivate-plugins.php:120
+#, php-format
+msgid "\"%s\" is not an active known plugin. Run the known-plugins command to see them."
+msgstr ""
+
+#. translators: %s: number of plugins on the list
+#: includes/tools/class-deactivate-plugins.php:145
+#, php-format
+msgid "The %s plugin on the list is not active on this site, so there is nothing to deactivate."
+msgid_plural "None of the %s plugins on the list is active on this site, so there is nothing to deactivate."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/tools/class-deactivate-plugins.php:149
+msgid "Found on this site:"
+msgstr ""
+
+#: includes/tools/class-deactivate-plugins.php:174
+msgid "The plugins on the list"
+msgstr ""
+
+#. translators: 1: plugin name, 2: why
+#: includes/tools/class-deactivate-plugins.php:193
+#, php-format
+msgid "Deactivate %1$s: %2$s"
+msgstr ""
+
+#: includes/tools/class-deactivate-plugins.php:197
+msgid "None of the plugins on the list is active on this site."
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/tools/class-deactivate-plugins.php:223
+#, php-format
+msgid "Deactivated %s."
+msgstr ""
+
+#. translators: %s: plugin file
+#: includes/tools/class-deactivate-plugins.php:248
+#, php-format
+msgid "%s is no longer installed: not activated."
+msgstr ""
+
+#. translators: 1: plugin file, 2: error
+#: includes/tools/class-deactivate-plugins.php:255
+#, php-format
+msgid "%1$s could not be activated: %2$s"
+msgstr ""
+
+#. translators: %s: plugin file
+#: includes/tools/class-deactivate-plugins.php:258
+#, php-format
+msgid "Activated %s."
+msgstr ""
+
+#. translators: %s: list of plugins
+#: includes/tools/class-deactivate-plugins.php:281
+#, php-format
+msgid "on, deactivated: %s"
+msgstr ""
+
+#: includes/tools/class-discourage-search.php:30
+msgid "Discourage search engines"
+msgstr ""
+
+#: includes/tools/class-discourage-search.php:37
+msgid "Asks search engines not to index the copy (noindex on every page, and robots.txt disallows everything), without changing the saved setting."
+msgstr ""
+
+#: includes/tools/class-discourage-search.php:73
+msgid "Search engines are asked not to index the copy."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:45
+msgid "Set the environment type to staging"
+msgstr ""
+
+#: includes/tools/class-environment-type.php:52
+msgid "Adds WP_ENVIRONMENT_TYPE \"staging\" to wp-config.php, only for this folder, so plugins that check it behave as on a staging site. If wp-config.php cannot be written, shows the lines to add by hand."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:139
+msgid "wp-config.php was not found."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:146
+#: includes/tools/class-environment-type.php:233
+msgid "wp-config.php already has the block."
+msgstr ""
+
+#. translators: %s: environment type
+#: includes/tools/class-environment-type.php:154
+#, php-format
+msgid "wp-config.php already defines WP_ENVIRONMENT_TYPE (\"%s\"): left as it is."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:160
+msgid "No place to add the lines was found in wp-config.php."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:163
+msgid "wp-config.php cannot be written."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:169
+msgid "WP_ENVIRONMENT_TYPE \"staging\" added to wp-config.php. It applies from the next request."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:187
+msgid "Add these lines to wp-config.php, above the line that loads wp-settings.php:"
+msgstr ""
+
+#: includes/tools/class-environment-type.php:208
+msgid "WP_ENVIRONMENT_TYPE removed from wp-config.php."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:211
+msgid "wp-config.php cannot be written: remove the Staging Scrambler lines by hand."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:229
+msgid "wp-config.php was not found: the lines to add by hand will be shown."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:236
+msgid "wp-config.php already defines WP_ENVIRONMENT_TYPE: it is left as it is."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:239
+msgid "wp-config.php cannot be written: the lines to add by hand will be shown."
+msgstr ""
+
+#: includes/tools/class-environment-type.php:241
+msgid "WP_ENVIRONMENT_TYPE \"staging\" will be added to wp-config.php, for this folder only."
+msgstr ""
+
+#. translators: %s: environment type
+#: includes/tools/class-environment-type.php:249
+#, php-format
+msgid "environment type now \"%s\""
+msgstr ""
+
+#: includes/tools/class-hold-scheduled-tasks.php:43
+msgid "Hold scheduled tasks"
+msgstr ""
+
+#: includes/tools/class-hold-scheduled-tasks.php:50
+msgid "WP-Cron runs only WordPress maintenance tasks and Action Scheduler runs only this plugin's batches. Every other task (renewals, syncs, follow-up emails, exports) stays queued, without being deleted."
+msgstr ""
+
+#: includes/tools/class-hold-scheduled-tasks.php:157
+msgid "Scheduled tasks are held, except WordPress maintenance tasks and this plugin's batches."
+msgstr ""
+
+#: includes/tools/class-login-wall.php:49
+msgid "Login wall for visitors"
+msgstr ""
+
+#: includes/tools/class-login-wall.php:56
+msgid "Visitors who are not logged in get a \"staging copy\" page (HTTP 503, noindex). Login, the REST API, AJAX, cron and payment notifications keep working. A secret link lets a tester browse as a guest."
+msgstr ""
+
+#: includes/tools/class-login-wall.php:192
+msgid "This is a copy of the website, used for testing. It is not open to visitors."
+msgstr ""
+
+#: includes/tools/class-login-wall.php:212
+msgid "Log in"
+msgstr ""
+
+#: includes/tools/class-login-wall.php:246
+msgid "Bypass link, to browse as a guest (sets a cookie for 30 days):"
+msgstr ""
+
+#. translators: %s: query argument
+#: includes/tools/class-login-wall.php:250
+#, php-format
+msgid "To stop browsing as a guest, add ?%s=off to any address."
+msgstr ""
+
+#: includes/tools/class-login-wall.php:258
+msgid "Create a new bypass link (the current one stops working)"
+msgstr ""
+
+#. translators: %s: list of caches
+#: includes/tools/class-login-wall.php:277
+#, php-format
+msgid "Page caches cleared: %s. Check that no other cache (hosting, CDN) still serves pages to visitors."
+msgstr ""
+
+#: includes/tools/class-login-wall.php:279
+msgid "No page cache plugin found. If the hosting or a CDN caches pages, clear that cache, or visitors keep seeing cached pages."
+msgstr ""
+
+#. translators: %s: bypass link
+#: includes/tools/class-login-wall.php:286
+#, php-format
+msgid "Bypass link: %s"
+msgstr ""
+
+#: includes/tools/class-login-wall.php:311
+msgid "Visitors who are not logged in get the \"staging copy\" page. A bypass link is created."
+msgstr ""
+
+#. translators: %s: bypass link
+#: includes/tools/class-login-wall.php:322
+#, php-format
+msgid "on, bypass link %s"
+msgstr ""
+
+#: includes/tools/class-payments.php:42
+msgid "Payments in test mode"
+msgstr ""
+
+#: includes/tools/class-payments.php:49
+msgid "Puts each online payment gateway in test mode, or hides it when it has no test mode we know of. Bank transfer, cheque and cash on delivery stay available. WooCommerce Subscriptions does not charge renewals and WooCommerce webhooks are not delivered."
+msgstr ""
+
+#: includes/tools/class-payments.php:56
+msgid "WooCommerce is not active."
+msgstr ""
+
+#. translators: %s: the value given
+#: includes/tools/class-payments.php:355
+#, php-format
+msgid "Invalid --gateways value \"%s\": use <gateway ID>:<test|hide|on>."
+msgstr ""
+
+#. translators: %s: gateway ID
+#: includes/tools/class-payments.php:360
+#, php-format
+msgid "Gateway \"%s\" has no test mode this plugin knows of: use hide or on."
+msgstr ""
+
+#: includes/tools/class-payments.php:382
+#: includes/tools/class-payments.php:431
+msgid "No online payment gateway is enabled."
+msgstr ""
+
+#: includes/tools/class-payments.php:387
+msgid "Test mode"
+msgstr ""
+
+#: includes/tools/class-payments.php:388
+msgid "Hide"
+msgstr ""
+
+#: includes/tools/class-payments.php:389
+msgid "Leave on"
+msgstr ""
+
+#: includes/tools/class-payments.php:422
+msgid "test mode"
+msgstr ""
+
+#: includes/tools/class-payments.php:423
+msgid "hidden"
+msgstr ""
+
+#: includes/tools/class-payments.php:424
+msgid "left on"
+msgstr ""
+
+#. translators: 1: gateway name, 2: gateway ID, 3: what happens to it
+#: includes/tools/class-payments.php:428
+#, php-format
+msgid "%1$s (%2$s): %3$s"
+msgstr ""
+
+#: includes/tools/class-payments.php:433
+msgid "WooCommerce Subscriptions renewals are not charged and WooCommerce webhooks are not delivered."
+msgstr ""
+
+#: includes/tools/class-scramble-comments.php:38
+msgid "Scramble comments and reviews"
+msgstr ""
+
+#: includes/tools/class-scramble-comments.php:47
+msgid "Replaces the author name, email, IP address, browser and website of every comment and product review with fake ones. The text is kept. A comment left by a customer account gets the same fake name as the account. Staff comments are kept."
+msgstr ""
+
+#: includes/tools/class-scramble-comments.php:56
+msgid "Cannot be undone. Names typed in the text of a comment are kept."
+msgstr ""
+
+#: includes/tools/class-scramble-comments.php:91
+msgid "comments and reviews"
+msgstr ""
+
+#: includes/tools/class-scramble-tool.php:75
+msgid "This tool runs as a job."
+msgstr ""
+
+#: includes/tools/class-scramble-tool.php:87
+msgid "Scrambled data cannot be restored."
+msgstr ""
+
+#. translators: %s: date
+#: includes/tools/class-scramble-tool.php:100
+#, php-format
+msgid "done on %s"
+msgstr ""
+
+#. translators: %s: job status
+#: includes/tools/class-scramble-tool.php:105
+#, php-format
+msgid "job %s"
+msgstr ""
+
+#: includes/tools/class-scramble-tool.php:107
+msgid "never run"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:68
+msgid "Scramble users and orders"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:77
+msgid "Replaces the names, emails, phone numbers, companies and street addresses of every customer account and order (city, state, postcode and country are kept) with fake ones. The same person gets the same fake values everywhere. Order notes are cleaned, checkout notes removed, saved payment methods and sessions deleted, and every customer password replaced. Staff accounts and their orders are kept."
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:86
+msgid "Cannot be undone. Make sure this is the staging copy and that a backup exists. Names of other people typed in order notes cannot be detected and are kept."
+msgstr ""
+
+#. translators: %s: value
+#: includes/tools/class-scramble-users-orders.php:109
+#, php-format
+msgid "--customer-notes must be \"remove\" or \"clean\", not \"%s\"."
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:119
+msgid "Notes customers wrote at checkout:"
+msgstr ""
+
+#. translators: %s: replacement text
+#: includes/tools/class-scramble-users-orders.php:124
+#, php-format
+msgid "Replace with \"%s\""
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:126
+msgid "Keep, cleaned like order notes"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:206
+msgid "customer accounts"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:213
+msgid "orders in the order tables (HPOS)"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:224
+msgid "orders in the posts tables"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:230
+msgid "order notes, cleaned with their orders"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:236
+msgid "rows in the customer lookup table"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:243
+msgid "download permissions"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:250
+msgid "customer sessions, to delete"
+msgstr ""
+
+#: includes/tools/class-scramble-users-orders.php:258
+msgid "messages in the blocked email log"
+msgstr ""
+
+#. translators: 1: plugin name, 2: table
+#: includes/tools/class-scramble-users-orders.php:265
+#, php-format
+msgid "rows of %1$s (%2$s)"
+msgstr ""
+
+#: includes/tools/class-tool.php:180
+msgid "on"
+msgstr ""
+
+#: includes/tools/class-tool.php:180
+msgid "off"
+msgstr ""
+
+#: includes/views/page.php:40
+msgid "Run this on a staging copy before anyone works on it, especially before you let an AI assistant in. Customers' personal data is replaced with values that are obviously fake, and the copy can no longer email customers, take real payments or send data to other services."
+msgstr ""
+
+#: includes/views/page.php:77
+msgid "Restored:"
+msgstr ""
+
+#: includes/views/page.php:77
+msgid "Done. The guards act from the next page load:"
+msgstr ""
+
+#: includes/views/page.php:91
+msgid "Nothing to restore."
+msgstr ""
+
+#: includes/views/page.php:96
+msgid "Dry run finished. Nothing was changed."
+msgstr ""
+
+#: includes/views/page.php:98
+msgid "You can now run it: confirm below and click Run."
+msgstr ""
+
+#: includes/views/page.php:100
+msgid "You can run it once the problems above are fixed."
+msgstr ""
+
+#: includes/views/page.php:102
+msgid "Go to Confirm"
+msgstr ""
+
+#: includes/views/page.php:121
+msgid "The scrambling job stopped after an error."
+msgstr ""
+
+#: includes/views/page.php:122
+msgid "Scrambling in the background. This page reloads every 10 seconds."
+msgstr ""
+
+#: includes/views/page.php:133
+msgid "Resume"
+msgstr ""
+
+#: includes/views/page.php:134
+msgid "Stop for good (what was scrambled stays scrambled)"
+msgstr ""
+
+#: includes/views/page.php:135
+msgid "Stop"
+msgstr ""
+
+#. translators: %s: date
+#: includes/views/page.php:146
+#, php-format
+msgid "Last scrambling report, %s"
+msgstr ""
+
+#: includes/views/page.php:151
+msgid "Emails that survived, and order meta not changed"
+msgstr ""
+
+#: includes/views/page.php:157
+msgid "This copy"
+msgstr ""
+
+#: includes/views/page.php:160
+msgid "Address"
+msgstr ""
+
+#: includes/views/page.php:164
+#: includes/views/page.php:229
+msgid "Production address"
+msgstr ""
+
+#: includes/views/page.php:168
+msgid "Guards"
+msgstr ""
+
+#: includes/views/page.php:172
+msgid "The tools refuse to run here."
+msgstr ""
+
+#: includes/views/page.php:174
+msgid "Acting on this copy."
+msgstr ""
+
+#: includes/views/page.php:176
+msgid "NOT acting: this copy was confirmed at another address or folder. Run again to confirm it here."
+msgstr ""
+
+#: includes/views/page.php:178
+msgid "NOT acting: no tool has been run on this copy yet."
+msgstr ""
+
+#: includes/views/page.php:183
+msgid "Environment type"
+msgstr ""
+
+#: includes/views/page.php:193
+msgid "The tools on a red background change data for good and cannot be undone. They need a dry run first, the address typed below and a confirmed backup. All the other tools can be undone with Restore."
+msgstr ""
+
+#: includes/views/page.php:204
+msgid "Its name in WP-CLI"
+msgstr ""
+
+#: includes/views/page.php:214
+msgid "Now:"
+msgstr ""
+
+#: includes/views/page.php:223
+msgid "Confirm"
+msgstr ""
+
+#: includes/views/page.php:225
+msgid "This copy's address looks like a live website's address (a domain with no subdomain). Make sure this is the staging copy."
+msgstr ""
+
+#: includes/views/page.php:232
+msgid "The address of the live website this copy was made from. The tools refuse to run there, and requests from this copy to it are blocked."
+msgstr ""
+
+#: includes/views/page.php:236
+msgid "This copy's address"
+msgstr ""
+
+#. translators: 1: this copy's address, 2: copy button
+#: includes/views/page.php:243
+#, php-format
+msgid "Type %1$s %2$s to confirm this is the staging copy. If the database is later used at another address, the guards stop and ask for this again."
+msgstr ""
+
+#: includes/views/page.php:252
+msgid "Backup"
+msgstr ""
+
+#: includes/views/page.php:254
+msgid "A backup of this copy exists. Needed for the tools that cannot be undone."
+msgstr ""
+
+#: includes/views/page.php:260
+msgid "Dry run"
+msgstr ""
+
+#: includes/views/page.php:261
+#: includes/views/page.php:321
+msgid "Run"
+msgstr ""
+
+#: includes/views/page.php:265
+#: includes/views/page.php:271
+#: includes/views/page.php:322
+msgid "Restore"
+msgstr ""
+
+#: includes/views/page.php:269
+msgid "Switches every tool off, activates the plugins that were deactivated and removes the wp-config.php lines. Email, payments and scheduled tasks then act on the outside world again."
+msgstr ""
+
+#: includes/views/page.php:270
+msgid "I understand that this copy will reach customers and services again."
+msgstr ""
+
+#: includes/views/page.php:274
+msgid "Blocked email"
+msgstr ""
+
+#. translators: %s: file
+#: includes/views/page.php:279
+#, php-format
+msgid "wp_mail() is replaced by %s. Messages it sends through PHPMailer are stopped, but anything it sends another way is not."
+msgstr ""
+
+#: includes/views/page.php:284
+msgid "No email blocked yet."
+msgstr ""
+
+#: includes/views/page.php:287
+msgid "Date"
+msgstr ""
+
+#: includes/views/page.php:287
+msgid "To"
+msgstr ""
+
+#: includes/views/page.php:287
+msgid "Subject"
+msgstr ""
+
+#: includes/views/page.php:302
+msgid "Copied"
+msgstr ""
+
+#: includes/views/page.php:312
+msgid "History"
+msgstr ""
+
+#: includes/views/page.php:323
+msgid "Scrambling finished"
+msgstr ""

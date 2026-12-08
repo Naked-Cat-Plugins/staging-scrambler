@@ -1,0 +1,117 @@
+<?php
+/**
+ * Deactivate known plugins, on a made-up plugin created for the test: no real plugin of the
+ * install is deactivated.
+ *
+ * @package NakedCatPlugins\Staging_Scrambler
+ */
+
+use NakedCatPlugins\Staging_Scrambler\Ledger;
+use NakedCatPlugins\Staging_Scrambler\Tools\Deactivate_Plugins;
+
+/**
+ * Deactivate plugins tests.
+ */
+class DeactivatePluginsTest extends Staging_Scrambler_TestCase {
+
+	/**
+	 * Folder of the made-up plugin.
+	 */
+	const FOLDER = 'nakedcat-staging-scrambler-test-dummy';
+
+	/**
+	 * Its plugin file.
+	 */
+	const FILE = 'nakedcat-staging-scrambler-test-dummy/nakedcat-staging-scrambler-test-dummy.php';
+
+	/**
+	 * Create and activate the made-up plugin, and make it the only known plugin.
+	 */
+	protected function setUp(): void {
+		parent::setUp();
+		$dir = WP_PLUGIN_DIR . '/' . self::FOLDER;
+		wp_mkdir_p( $dir );
+		file_put_contents( WP_PLUGIN_DIR . '/' . self::FILE, "<?php\n/**\n * Plugin Name: Staging Scrambler test dummy\n */\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$this->on_teardown(
+			function () use ( $dir ) {
+				deactivate_plugins( self::FILE, true );
+				wp_delete_file( WP_PLUGIN_DIR . '/' . self::FILE );
+				rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+			}
+		);
+		activate_plugin( self::FILE, '', false, true );
+		$this->add_test_filter(
+			'nakedcat_staging_scrambler_known_plugins',
+			function () {
+				return array(
+					self::FOLDER => array(
+						'name'     => 'Test dummy',
+						'category' => 'sync',
+						'reason'   => 'Test.',
+						'default'  => true,
+					),
+				);
+			}
+		);
+	}
+
+	/**
+	 * Active known plugins are found.
+	 */
+	public function test_found() {
+		$found = Deactivate_Plugins::found();
+		$this->assertSame( array( self::FILE ), array_keys( $found ) );
+		$this->assertSame( self::FOLDER, $found[ self::FILE ]['folder'] );
+	}
+
+	/**
+	 * WP-CLI selections.
+	 */
+	public function test_cli_options() {
+		$tool = $this->tool( 'deactivate-plugins' );
+		$this->assertSame( array( self::FILE ), $tool->options_from_cli( array() )['plugins'] );
+		$this->assertSame( array( self::FILE ), $tool->options_from_cli( array( 'deactivate' => 'all' ) )['plugins'] );
+		$this->assertSame( array(), $tool->options_from_cli( array( 'deactivate' => 'none' ) )['plugins'] );
+		$this->assertSame( array( self::FILE ), $tool->options_from_cli( array( 'deactivate' => self::FOLDER ) )['plugins'] );
+		$this->assertInstanceOf( WP_Error::class, $tool->options_from_cli( array( 'deactivate' => 'not-a-known-plugin' ) ) );
+	}
+
+	/**
+	 * Form selections are limited to active known plugins.
+	 */
+	public function test_form_options() {
+		$options = $this->tool( 'deactivate-plugins' )->options_from_form(
+			array(
+				'plugins' => array(
+					self::FILE                => '1',
+					'woocommerce/woocommerce.php' => '1',
+				),
+			)
+		);
+		$this->assertSame( array( self::FILE ), $options['plugins'] );
+	}
+
+	/**
+	 * Deactivated, recorded, and activated again by restore.
+	 */
+	public function test_apply_and_restore() {
+		$tool = $this->tool( 'deactivate-plugins' );
+		$this->assertTrue( $tool->apply( array( 'plugins' => array( self::FILE ) ) )['ok'] );
+		$this->assertFalse( is_plugin_active( self::FILE ) );
+		$this->assertSame( array( self::FILE ), Ledger::get( 'deactivate-plugins' )['plugins'] );
+
+		$this->assertTrue( $tool->restore()['ok'] );
+		$this->assertTrue( is_plugin_active( self::FILE ) );
+		$this->assertSame( array(), Ledger::get( 'deactivate-plugins' ) );
+	}
+
+	/**
+	 * A plugin removed in the meantime is skipped by restore.
+	 */
+	public function test_restore_missing_plugin() {
+		Ledger::set( 'deactivate-plugins', array( 'plugins' => array( 'gone/gone.php' ) ) );
+		$result = $this->tool( 'deactivate-plugins' )->restore();
+		$this->assertTrue( $result['ok'] );
+		$this->assertStringContainsString( 'gone/gone.php', $result['messages'][0] );
+	}
+}
