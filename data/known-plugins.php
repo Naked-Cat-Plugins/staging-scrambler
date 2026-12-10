@@ -133,6 +133,31 @@ return array(
 		'reason'   => 'Runs workflows that can send SMS and call webhooks or other services, not only email.',
 		'default'  => true,
 	),
+	// Form add-ons.
+	'gravityformswebhooks'                => array(
+		'name'     => 'Gravity Forms Webhooks Add-On',
+		'category' => 'sync',
+		'reason'   => 'Sends each form entry to the webhook URLs set in its feeds, such as Zapier or a CRM.',
+		'default'  => true,
+	),
+	'gravityformszapier'                  => array(
+		'name'     => 'Gravity Forms Zapier Add-On',
+		'category' => 'sync',
+		'reason'   => 'Sends each form entry to the real Zapier hooks set in its feeds.',
+		'default'  => true,
+	),
+	'gravityformsmailchimp'               => array(
+		'name'     => 'Gravity Forms Mailchimp Add-On',
+		'category' => 'newsletter',
+		'reason'   => 'Subscribes the people who send a form to the real Mailchimp audience.',
+		'default'  => true,
+	),
+	'gravityformsgoogleanalytics'         => array(
+		'name'     => 'Gravity Forms Google Analytics Add-On',
+		'category' => 'marketing',
+		'reason'   => 'Sends form conversion events to the real Google Analytics property with the Measurement Protocol.',
+		'default'  => true,
+	),
 	// Catalog and order sync.
 	'facebook-for-woocommerce'            => array(
 		'name'     => 'Meta for WooCommerce',
