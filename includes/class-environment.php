@@ -6,6 +6,9 @@
  * Nothing is stored as a plain address. A search-replace run when the database is copied to
  * another address rewrites plain addresses, which would make the stored value follow the copy;
  * hashes are left alone, so a copy at a new address no longer matches and the guards stop.
+ *
+ * On a multisite network every value is kept per site, in the site's own options: each site is
+ * confirmed at its own address and has its own production address.
  */
 
 namespace NakedCatPlugins\Staging_Scrambler;
@@ -174,9 +177,6 @@ class Environment {
 	 * @return string
 	 */
 	public static function refusal_reason() {
-		if ( is_multisite() ) {
-			return __( 'Multisite installs are not supported.', 'nakedcat-staging-scrambler' );
-		}
 		if ( self::is_explicit_production() ) {
 			return __( 'WP_ENVIRONMENT_TYPE is set to "production" on this install.', 'nakedcat-staging-scrambler' );
 		}
@@ -292,6 +292,42 @@ class Environment {
 		}
 		return hash_equals( $production['host_hash'], self::hash( $host ) )
 			|| hash_equals( $production['host_hash'], self::hash( self::toggle_www( $host ) ) );
+	}
+
+	/**
+	 * The production address of a site of a network, worked out from the main site's addresses.
+	 *
+	 * A subdirectory site keeps its path below the production main address, and a subdomain site
+	 * keeps its subdomain in front of the production main host ("www." left out). A site at any
+	 * other address (a mapped domain) has no derived address.
+	 *
+	 * @param string $site_address       The site's address.
+	 * @param string $main_address       The main site's address.
+	 * @param string $main_production    The main site's production address.
+	 * @return string The normalized production address, or an empty string.
+	 */
+	public static function derive_production_address( $site_address, $main_address, $main_production ) {
+		$site       = self::normalize_url( $site_address );
+		$main       = self::normalize_url( $main_address );
+		$production = self::normalize_url( $main_production );
+		if ( '' === $site || '' === $main || '' === $production ) {
+			return '';
+		}
+		if ( $site === $main ) {
+			return $production;
+		}
+		if ( 0 === strpos( $site, $main . '/' ) ) {
+			return $production . substr( $site, strlen( $main ) );
+		}
+		$site_host       = self::host( $site );
+		$main_host       = self::host( $main );
+		$production_host = self::host( $production );
+		$suffix          = '.' . $main_host;
+		if ( substr( $site, strlen( $site_host ) ) !== substr( $main, strlen( $main_host ) ) || strlen( $site_host ) <= strlen( $suffix ) || substr( $site_host, -strlen( $suffix ) ) !== $suffix ) {
+			return '';
+		}
+		$subdomain = substr( $site_host, 0, -strlen( $suffix ) );
+		return $subdomain . '.' . preg_replace( '/^www\./', '', $production_host ) . substr( $production, strlen( $production_host ) );
 	}
 
 	/**

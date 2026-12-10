@@ -33,6 +33,9 @@ class ScrambleTest extends Staging_Scrambler_TestCase {
 		if ( ! function_exists( 'wc_create_order' ) ) {
 			$this->markTestSkipped( 'WooCommerce is not active.' );
 		}
+		if ( is_multisite() ) {
+			$this->markTestSkipped( 'Scrambling is not available on multisite networks.' );
+		}
 		$this->scope = array(
 			'users'    => array(),
 			'orders'   => array(),

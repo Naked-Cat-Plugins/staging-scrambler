@@ -5,6 +5,9 @@
  * The define is wrapped in a check on the folder wp-config.php is in, so the same file copied to
  * production defines nothing there. When wp-config.php cannot be written, the lines to add by
  * hand are shown instead. Restore removes exactly the block that was added.
+ *
+ * On a multisite network, wp-config.php is shared by every site, so the tool runs on the main site
+ * only, and its block makes the whole network "staging".
  */
 
 namespace NakedCatPlugins\Staging_Scrambler\Tools;
@@ -50,6 +53,16 @@ class Environment_Type extends Tool {
 	 */
 	public function description() {
 		return __( 'Adds WP_ENVIRONMENT_TYPE "staging" to wp-config.php, only for this folder, so plugins that check it behave as on a staging site. If wp-config.php cannot be written, shows the lines to add by hand.', 'nakedcat-staging-scrambler' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function unavailable_reason() {
+		if ( is_multisite() && ! is_main_site() ) {
+			return __( 'wp-config.php is shared by every site of the network: run this tool on the main site.', 'nakedcat-staging-scrambler' );
+		}
+		return '';
 	}
 
 	/**

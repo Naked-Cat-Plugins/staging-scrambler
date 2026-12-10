@@ -59,7 +59,7 @@ Requests from the copy to the production website are blocked as well, so webhook
 
 - **The production address** is asked for on the first run. If this database is later used at that address (copied back to production by mistake, for example), the tools refuse to run there and the guards stay off.
 - **The tools that cannot be undone** need, every time: a dry run of the same tools in the last day, the copy's address typed to confirm, and a confirmed backup.
-- An explicit `WP_ENVIRONMENT_TYPE` of `production` always refuses. Multisite installs are refused.
+- An explicit `WP_ENVIRONMENT_TYPE` of `production` always refuses.
 - No address is stored in plain text, except the production address for display.
 
 ## Using it
@@ -103,6 +103,28 @@ wp nakedcat-staging-scrambler known-plugins
 
 `wp help nakedcat-staging-scrambler run` documents every argument.
 
+## Multisite
+
+On a multisite network, the guards work and the scrambling does not: the two scrambling tools show why on the screen and are left out of the default tools.
+
+- **Each site on its own.** Settings, the confirmed address, the production address and the guards are kept in each site's own options. A site's guards act only after that site was confirmed at its own address, whether the plugin is network activated or activated on that site. A new site, or a site moved to another address, has no guards until it is confirmed.
+- **The production address** is set per site. If one site's database is used at its production address, that site refuses and its guards stay off.
+- **The screen** is Tools > Staging Scrambler on each site, for super admins only. The Network Admin plugins list links to the main site's screen.
+- **Environment type** runs on the main site only, because `wp-config.php` is shared by the network. Its lines make every site of the network `staging`.
+- **Deactivate known plugins** deactivates each site's own plugins. Plugins active for the whole network are deactivated, and restored, for the whole network from the main site only.
+- **Hold scheduled tasks, block email, payments, discourage search and the login wall** act on each site's own tasks, log, gateways and visitors. Each site has its own bypass link and cookie.
+
+With WP-CLI, `--url` picks one site. `--network` runs `run` or `restore` on every site where the plugin is active, each in its own process as with `--url`, and `status --network` shows one line per site:
+
+```bash
+# Every site, confirmed with the main site's address.
+wp nakedcat-staging-scrambler run --network --confirm-url=staging.example.com --production-url=example.com
+wp nakedcat-staging-scrambler status --network
+wp nakedcat-staging-scrambler restore --network
+```
+
+With `--network`, each site is confirmed at its own address. A site without a saved production address gets one from the main site's: `staging.example.com/shop` becomes `example.com/shop`, and `shop.staging.example.com` becomes `shop.example.com`. A site at another domain needs its own run with `--url` and `--production-url`. Tools a site cannot use are left out there, with a note.
+
 ## The final report
 
 After the scrambling, every table of the site, plugin tables included, is searched for original emails that survived. The emails are compared by their hashes, so no email is ever printed. The report lists how many were found in each table and column, and the order meta keys nothing changed, so you can decide what else to scramble (see `nakedcat_staging_scrambler_order_meta` below).
@@ -144,7 +166,7 @@ The known plugins and known gateways lists are meant to grow. To add one, open a
 
 ## Requirements
 
-WordPress 6.9 or newer, PHP 7.4 or newer, and WooCommerce 8.2 or newer when WooCommerce is active. Single-site installs only.
+WordPress 6.9 or newer, PHP 7.4 or newer, and WooCommerce 8.2 or newer when WooCommerce is active. On multisite networks, only the guards work.
 
 ## License
 

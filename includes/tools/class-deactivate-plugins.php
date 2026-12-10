@@ -3,6 +3,9 @@
  * Deactivate known plugins: plugins from data/known-plugins.php that are active are deactivated,
  * without running their deactivation code (which may call their own service). Restore activates
  * the same plugins again, the same way.
+ *
+ * On a multisite network, each site deactivates its own active plugins. Plugins active for the
+ * whole network are deactivated, and activated again, for the whole network from the main site only.
  */
 
 namespace NakedCatPlugins\Staging_Scrambler\Tools;
@@ -68,6 +71,9 @@ class Deactivate_Plugins extends Tool {
 	/**
 	 * The known plugins that are active.
 	 *
+	 * On the main site of a network, the known plugins active for the whole network are included,
+	 * with "network" set to true.
+	 *
 	 * @return array Plugin file => entry, with "folder" added.
 	 */
 	public static function found() {
@@ -79,7 +85,56 @@ class Deactivate_Plugins extends Tool {
 				$found[ $plugin_file ] = array_merge( $known[ $folder ], array( 'folder' => $folder ) );
 			}
 		}
+		if ( is_multisite() && is_main_site() ) {
+			foreach ( self::network_found() as $plugin_file => $entry ) {
+				$found[ $plugin_file ] = $entry;
+			}
+		}
 		return $found;
+	}
+
+	/**
+	 * The known plugins active for the whole network.
+	 *
+	 * @return array Plugin file => entry, with "folder" added and "network" set to true.
+	 */
+	public static function network_found() {
+		if ( ! is_multisite() ) {
+			return array();
+		}
+		$known = self::known_plugins();
+		$found = array();
+		foreach ( array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) as $plugin_file ) {
+			$folder = self::folder( $plugin_file );
+			if ( isset( $known[ $folder ] ) ) {
+				$found[ $plugin_file ] = array_merge(
+					$known[ $folder ],
+					array(
+						'folder'  => $folder,
+						'network' => true,
+					)
+				);
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * A line about the known plugins active for the whole network, on a site that is not the main
+	 * site, where they cannot be deactivated.
+	 *
+	 * @return string The line, or an empty string.
+	 */
+	protected static function network_note() {
+		if ( ! is_multisite() || is_main_site() ) {
+			return '';
+		}
+		$network = self::network_found();
+		if ( ! $network ) {
+			return '';
+		}
+		/* translators: %s: list of plugin names */
+		return sprintf( __( 'Active for the whole network, deactivated from the main site only: %s', 'nakedcat-staging-scrambler' ), implode( ', ', wp_list_pluck( $network, 'name' ) ) );
 	}
 
 	/**
@@ -140,6 +195,10 @@ class Deactivate_Plugins extends Tool {
 	public function render_options() {
 		$found = self::found();
 		$known = self::known_plugins();
+		$note  = self::network_note();
+		if ( '' !== $note ) {
+			echo '<p>' . esc_html( $note ) . '</p>';
+		}
 		if ( ! $found ) {
 			/* translators: %s: number of plugins on the list */
 			echo '<p>' . esc_html( sprintf( _n( 'The %s plugin on the list is not active on this site, so there is nothing to deactivate.', 'None of the %s plugins on the list is active on this site, so there is nothing to deactivate.', count( $known ), 'nakedcat-staging-scrambler' ), number_format_i18n( count( $known ) ) ) ) . '</p>';
@@ -151,14 +210,15 @@ class Deactivate_Plugins extends Tool {
 		echo '<table class="widefat striped"><tbody>';
 		foreach ( $found as $plugin_file => $entry ) {
 			printf(
-				'<tr><td><label><input type="checkbox" name="%1$s[%2$s]" value="1" %3$s> <strong>%4$s</strong></label> <code>%5$s</code></td><td>%6$s</td><td>%7$s</td></tr>',
+				'<tr><td><label><input type="checkbox" name="%1$s[%2$s]" value="1" %3$s> <strong>%4$s</strong></label> <code>%5$s</code>%8$s</td><td>%6$s</td><td>%7$s</td></tr>',
 				esc_attr( $this->field_name( 'plugins' ) ),
 				esc_attr( $plugin_file ),
 				checked( in_array( $plugin_file, $selected, true ), true, false ),
 				esc_html( $entry['name'] ),
 				esc_html( $entry['folder'] ),
 				esc_html( $entry['category'] ),
-				esc_html( $entry['reason'] )
+				esc_html( $entry['reason'] ),
+				! empty( $entry['network'] ) ? ' ' . esc_html__( '(whole network)', 'nakedcat-staging-scrambler' ) : ''
 			);
 		}
 		echo '</tbody></table>';
@@ -196,6 +256,10 @@ class Deactivate_Plugins extends Tool {
 		if ( ! $lines ) {
 			$lines[] = __( 'None of the plugins on the list is active on this site.', 'nakedcat-staging-scrambler' );
 		}
+		$note = self::network_note();
+		if ( '' !== $note ) {
+			$lines[] = $note;
+		}
 		return $lines;
 	}
 
@@ -210,12 +274,36 @@ class Deactivate_Plugins extends Tool {
 		if ( ! function_exists( 'deactivate_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		if ( $plugins ) {
-			deactivate_plugins( $plugins, true );
+		// Plugins active for the whole network are only found on the main site of a network.
+		$site    = array();
+		$network = array();
+		foreach ( $plugins as $plugin_file ) {
+			if ( empty( $found[ $plugin_file ]['network'] ) ) {
+				$site[] = $plugin_file;
+			} else {
+				$network[] = $plugin_file;
+			}
+		}
+		if ( ! is_multisite() ) {
+			if ( $plugins ) {
+				deactivate_plugins( $plugins, true );
+			}
+		} else {
+			if ( $site ) {
+				deactivate_plugins( $site, true, false );
+			}
+			if ( $network ) {
+				deactivate_plugins( $network, true, true );
+			}
 		}
 		$changes = Ledger::get( $this->id() );
 		$before  = isset( $changes['plugins'] ) ? (array) $changes['plugins'] : array();
-		Ledger::set( $this->id(), array( 'plugins' => array_values( array_unique( array_merge( $before, $plugins ) ) ) ) );
+		$record  = array( 'plugins' => array_values( array_unique( array_merge( $before, $site ) ) ) );
+		$before  = isset( $changes['network_plugins'] ) ? (array) $changes['network_plugins'] : array();
+		if ( $before || $network ) {
+			$record['network_plugins'] = array_values( array_unique( array_merge( $before, $network ) ) );
+		}
+		Ledger::set( $this->id(), $record );
 		$this->save_enabled( array() );
 		$messages = array();
 		foreach ( $plugins as $plugin_file ) {
@@ -234,13 +322,21 @@ class Deactivate_Plugins extends Tool {
 	public function restore() {
 		$changes = Ledger::get( $this->id() );
 		$plugins = isset( $changes['plugins'] ) ? (array) $changes['plugins'] : array();
+		$network = isset( $changes['network_plugins'] ) ? (array) $changes['network_plugins'] : array();
 		if ( ! function_exists( 'activate_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 		$messages = array();
 		$ok       = true;
+		$queue    = array();
 		foreach ( $plugins as $plugin_file ) {
-			if ( is_plugin_active( $plugin_file ) ) {
+			$queue[] = array( $plugin_file, false );
+		}
+		foreach ( $network as $plugin_file ) {
+			$queue[] = array( $plugin_file, true );
+		}
+		foreach ( $queue as list( $plugin_file, $network_wide ) ) {
+			if ( $network_wide ? is_plugin_active_for_network( $plugin_file ) : is_plugin_active( $plugin_file ) ) {
 				continue;
 			}
 			if ( ! file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
@@ -248,7 +344,7 @@ class Deactivate_Plugins extends Tool {
 				$messages[] = sprintf( __( '%s is no longer installed: not activated.', 'nakedcat-staging-scrambler' ), $plugin_file );
 				continue;
 			}
-			$result = activate_plugin( $plugin_file, '', false, true );
+			$result = activate_plugin( $plugin_file, '', $network_wide, true );
 			if ( is_wp_error( $result ) ) {
 				$ok = false;
 				/* translators: 1: plugin file, 2: error */
@@ -274,6 +370,18 @@ class Deactivate_Plugins extends Tool {
 	public function status() {
 		$changes = Ledger::get( $this->id() );
 		$plugins = isset( $changes['plugins'] ) ? (array) $changes['plugins'] : array();
+		if ( ! empty( $changes['network_plugins'] ) ) {
+			$plugins = array_merge(
+				$plugins,
+				array_map(
+					function ( $plugin_file ) {
+						/* translators: %s: plugin file */
+						return sprintf( __( '%s (whole network)', 'nakedcat-staging-scrambler' ), $plugin_file );
+					},
+					(array) $changes['network_plugins']
+				)
+			);
+		}
 		if ( ! $plugins ) {
 			return parent::status();
 		}
