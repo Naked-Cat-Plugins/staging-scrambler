@@ -67,6 +67,10 @@ No. Install it on the staging copy only. If the copy’s database is later used 
 
 No. Make a backup of the copy before running it. The other tools are undone with Restore.
 
+= Does it work on multisite? =
+
+The guards do, the scrambling does not. Each site is confirmed at its own address and has its own production address and guards. Environment type and plugins active for the whole network are handled from the main site. With WP-CLI, `--network` runs, shows or restores every site at once.
+
 = Are staff accounts scrambled? =
 
 No. Accounts that can edit posts or manage WooCommerce are kept, with their orders and comments, and the dry run lists them.
@@ -75,6 +79,7 @@ No. Accounts that can edit posts or manage WooCommerce are kept, with their orde
 
 = TBA =
 * [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
+* [NEW] The guards work on multisite networks, per site, with `--network` in WP-CLI to run, show or restore every site at once. Scrambling stays unavailable on networks
 
 = 0.1 - 2026-12-08 =
 * [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched

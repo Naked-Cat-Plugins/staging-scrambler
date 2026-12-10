@@ -204,6 +204,9 @@ class Job {
 						if ( ! $tool instanceof Tools\Scramble_Tool ) {
 							throw new \RuntimeException( 'Unknown tool ' . $step['tool'] ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 						}
+						if ( '' !== $tool->unavailable_reason() ) {
+							throw new \RuntimeException( $tool->unavailable_reason() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+						}
 						$context->options   = isset( $job['options'][ $step['tool'] ] ) ? $job['options'][ $step['tool'] ] : array();
 						$context->originals = array();
 						$result             = $tool->run_step( $step['step'], $step['cursor'], $context );

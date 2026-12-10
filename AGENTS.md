@@ -74,6 +74,15 @@ wp nakedcat-staging-scrambler status --format=json
 - Guests are blocked by the login wall. To test as a guest, use the bypass link shown by `status`, not by switching the wall off.
 - If the copy is moved to another address, the guards stop until it is confirmed again with `run --confirm-url=...`.
 
+## Multisite
+
+The guards work on a multisite network; the scrambling does not (`scramble-users-orders` and `scramble-comments` report why in `status`). Everything is per site: pass `--url=<site>` to work on one site, as with any WP-CLI command.
+
+- Each site is confirmed at its own address and has its own production address. Check every site with `wp nakedcat-staging-scrambler status --network`.
+- `run --network` confirms every site where the plugin is active, using the main site's address in `--confirm-url`. Sites at another domain need their own run with `--url` and `--production-url`: the command says which.
+- `environment-type` and plugins active for the whole network are handled on the main site only. They affect every site.
+- `restore --network` restores every site; the same rule about asking first applies.
+
 ## Arguments
 
 | Argument | Meaning |
@@ -89,6 +98,8 @@ wp nakedcat-staging-scrambler status --format=json
 | `--deactivate=default\|all\|none\|<folders>` | Which known plugins to deactivate |
 | `--rotate-bypass` | New login wall bypass link |
 | `--resume` / `--stop` | Go on with, or stop, an unfinished scrambling job |
+| `--network` | Multisite: run, show (`status`) or restore every site |
+| `--skip-unavailable` | Leave out selected tools this site cannot use, instead of refusing |
 
 Tool IDs: `scramble-users-orders`, `scramble-comments`, `block-email`, `payments`, `hold-scheduled-tasks`, `deactivate-plugins`, `discourage-search`, `login-wall`, `environment-type`.
 

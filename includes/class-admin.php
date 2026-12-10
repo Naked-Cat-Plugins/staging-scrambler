@@ -1,6 +1,10 @@
 <?php
 /**
  * The wp-admin screen: Tools > Staging Scrambler.
+ *
+ * On a multisite network, each site has its own screen, for super admins only: some guards act on
+ * the whole network (wp-config.php, plugins active for the network). The Network Admin plugins
+ * list links to the main site's screen.
  */
 
 namespace NakedCatPlugins\Staging_Scrambler;
@@ -21,9 +25,14 @@ class Admin {
 	const PAGE = 'nakedcat-staging-scrambler';
 
 	/**
-	 * Capability needed.
+	 * Capability needed on a single site.
 	 */
 	const CAPABILITY = 'manage_options';
+
+	/**
+	 * Capability needed on a multisite network.
+	 */
+	const NETWORK_CAPABILITY = 'manage_network_options';
 
 	/**
 	 * The plugin.
@@ -43,6 +52,16 @@ class Admin {
 		add_action( 'admin_post_' . self::PAGE, array( $this, 'handle' ) );
 		add_action( 'admin_notices', array( $this, 'moved_notice' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'network_admin_plugin_action_links_' . plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE ), array( $this, 'network_action_links' ) );
+	}
+
+	/**
+	 * The capability needed to use the screen.
+	 *
+	 * @return string
+	 */
+	public static function capability() {
+		return is_multisite() ? self::NETWORK_CAPABILITY : self::CAPABILITY;
 	}
 
 	/**
@@ -52,7 +71,7 @@ class Admin {
 		add_management_page(
 			__( 'Staging Scrambler', 'nakedcat-staging-scrambler' ),
 			__( 'Staging Scrambler', 'nakedcat-staging-scrambler' ),
-			self::CAPABILITY,
+			self::capability(),
 			self::PAGE,
 			array( $this, 'page' )
 		);
@@ -70,6 +89,21 @@ class Admin {
 	}
 
 	/**
+	 * Link to the main site's page from the Network Admin plugins list, when the plugin is active
+	 * there.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public function network_action_links( $links ) {
+		if ( ! Plugin::is_active_on_site() ) {
+			return $links;
+		}
+		array_unshift( $links, '<a href="' . esc_url( get_admin_url( get_main_site_id(), 'tools.php?page=' . self::PAGE ) ) . '">' . esc_html__( 'Tools (main site)', 'nakedcat-staging-scrambler' ) . '</a>' );
+		return $links;
+	}
+
+	/**
 	 * The page address.
 	 *
 	 * @return string
@@ -82,7 +116,7 @@ class Admin {
 	 * Warn on every admin page when the copy was moved and the guards stopped.
 	 */
 	public function moved_notice() {
-		if ( ! current_user_can( self::CAPABILITY ) || ! Environment::was_moved() ) {
+		if ( ! current_user_can( self::capability() ) || ! Environment::was_moved() ) {
 			return;
 		}
 		$screen = get_current_screen();
@@ -110,7 +144,7 @@ class Admin {
 	 * Handle the form.
 	 */
 	public function handle() {
-		if ( ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! current_user_can( self::capability() ) ) {
 			wp_die( esc_html__( 'You are not allowed to do this.', 'nakedcat-staging-scrambler' ), 403 );
 		}
 		check_admin_referer( self::PAGE );
@@ -175,7 +209,7 @@ class Admin {
 	 * Print the page.
 	 */
 	public function page() {
-		if ( ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! current_user_can( self::capability() ) ) {
 			return;
 		}
 		$result = get_transient( $this->result_key() );

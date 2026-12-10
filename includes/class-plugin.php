@@ -2,6 +2,9 @@
 /**
  * Main plugin class: checks the requirements, loads the tools, and hooks their guards when the
  * copy is armed.
+ *
+ * On a multisite network, each site is armed on its own: the guards of a request are the ones of
+ * the site it is for.
  */
 
 namespace NakedCatPlugins\Staging_Scrambler;
@@ -54,9 +57,6 @@ class Plugin {
 	 * @return string
 	 */
 	public static function requirements_error() {
-		if ( is_multisite() ) {
-			return __( 'Staging Scrambler does not support multisite installs and does nothing on this one.', 'nakedcat-staging-scrambler' );
-		}
 		if ( defined( 'WC_VERSION' ) && version_compare( WC_VERSION, NAKEDCAT_STAGING_SCRAMBLER_MIN_WC, '<' ) ) {
 			return sprintf(
 				/* translators: 1: required WooCommerce version, 2: installed WooCommerce version */
@@ -88,6 +88,21 @@ class Plugin {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'nakedcat-staging-scrambler', new CLI( $this ) );
 		}
+	}
+
+	/**
+	 * Whether the plugin is active on the current site, for the site or for the whole network.
+	 * Used when WP-CLI goes through every site of a network: on a site where the plugin is not
+	 * active, its guards never load.
+	 *
+	 * @return bool
+	 */
+	public static function is_active_on_site() {
+		$basename = plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE );
+		if ( in_array( $basename, (array) get_option( 'active_plugins', array() ), true ) ) {
+			return true;
+		}
+		return is_multisite() && isset( ( (array) get_site_option( 'active_sitewide_plugins', array() ) )[ $basename ] );
 	}
 
 	/**
@@ -192,7 +207,7 @@ class Plugin {
 	 * @param \WP_Admin_Bar $wp_admin_bar The admin bar.
 	 */
 	public function admin_bar( $wp_admin_bar ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( Admin::capability() ) ) {
 			return;
 		}
 		$armed  = Environment::is_armed();

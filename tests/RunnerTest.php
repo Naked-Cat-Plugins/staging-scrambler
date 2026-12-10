@@ -34,14 +34,16 @@ class RunnerTest extends Staging_Scrambler_TestCase {
 	}
 
 	/**
-	 * Every tool is on by default, and every ID is unique.
+	 * Every tool is on by default, and every ID is unique. On a multisite network, the scrambling
+	 * tools cannot be used, so they are not selected.
 	 */
 	public function test_default_tools() {
-		$runner = new Runner( $this->plugin() );
-		$this->assertSame(
-			array( 'scramble-users-orders', 'scramble-comments', 'block-email', 'payments', 'hold-scheduled-tasks', 'deactivate-plugins', 'discourage-search', 'login-wall', 'environment-type' ),
-			$runner->default_tool_ids()
-		);
+		$runner   = new Runner( $this->plugin() );
+		$expected = array( 'scramble-users-orders', 'scramble-comments', 'block-email', 'payments', 'hold-scheduled-tasks', 'deactivate-plugins', 'discourage-search', 'login-wall', 'environment-type' );
+		if ( is_multisite() ) {
+			$expected = array_values( array_diff( $expected, array( 'scramble-users-orders', 'scramble-comments' ) ) );
+		}
+		$this->assertSame( $expected, $runner->default_tool_ids() );
 	}
 
 	/**

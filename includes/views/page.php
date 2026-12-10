@@ -155,6 +155,9 @@ $nss_any_on     = (bool) array_filter(
 	<?php endif; ?>
 
 	<h2><?php esc_html_e( 'This copy', 'nakedcat-staging-scrambler' ); ?></h2>
+	<?php if ( is_multisite() ) : ?>
+		<p><?php esc_html_e( 'This is a site of a multisite network. Everything on this screen applies to this site only, at its own address. To run or restore the guards on every site at once, use WP-CLI with --network. Scrambling is not available on a network.', 'nakedcat-staging-scrambler' ); ?></p>
+	<?php endif; ?>
 	<table class="form-table" role="presentation">
 		<tr>
 			<th scope="row"><?php esc_html_e( 'Address', 'nakedcat-staging-scrambler' ); ?></th>

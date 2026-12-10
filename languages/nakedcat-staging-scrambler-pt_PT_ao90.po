@@ -494,8 +494,6 @@ msgstr "Pedido ao site de produção bloqueado pelo Staging Scrambler."
 msgid "Staging Scrambler needs WooCommerce %1$s or newer (this install has %2$s) and does nothing until WooCommerce is updated."
 msgstr "O Staging Scrambler precisa do WooCommerce %1$s ou mais recente (esta instalação tem a versão %2$s) e não faz nada até o WooCommerce ser atualizado."
 
-msgid "Staging Scrambler does not support multisite installs and does nothing on this one."
-msgstr "O Staging Scrambler não suporta instalações multissite e não faz nada nesta."
 
 msgid "%1$s%2$s of %3$s %4$s changed, %5$s kept"
 msgstr "%1$s%2$s de %3$s %4$s alterados, %5$s mantidos"
@@ -518,8 +516,6 @@ msgstr "Este é o endereço de produção."
 msgid "WP_ENVIRONMENT_TYPE is set to \"production\" on this install."
 msgstr "O WP_ENVIRONMENT_TYPE está definido como \"production\" nesta instalação."
 
-msgid "Multisite installs are not supported."
-msgstr "As instalações multissite não são suportadas."
 
 msgid "Guards: NOT acting, this copy was not confirmed yet."
 msgstr "Proteções: INATIVAS, esta cópia ainda não foi confirmada."
@@ -637,3 +633,78 @@ msgstr "https://github.com/Naked-Cat-Plugins/staging-scrambler"
 
 msgid "Staging Scrambler"
 msgstr "Staging Scrambler"
+
+msgid "%s (whole network)"
+msgstr "%s (toda a rede)"
+
+msgid "(whole network)"
+msgstr "(toda a rede)"
+
+msgid "--network only works on a multisite network."
+msgstr "--network só funciona numa rede multisite."
+
+msgid "--resume and --stop do not work with --network."
+msgstr "--resume e --stop não funcionam com --network."
+
+msgid "Active for the whole network, deactivated from the main site only: %s"
+msgstr "Ativos para toda a rede, desativados apenas a partir do site principal: %s"
+
+msgid "Dry run done on every site."
+msgstr "Simulação concluída em todos os sites."
+
+msgid "Enter the production address of the network's main site with --production-url."
+msgstr "Indique o endereço de produção do site principal da rede com --production-url."
+
+msgid "NOT acting"
+msgstr "INATIVAS"
+
+msgid "NOT acting, not confirmed"
+msgstr "INATIVAS, não confirmado"
+
+msgid "No production address for this site, and none can be worked out from the main site's. Run this site on its own, with --url and --production-url."
+msgstr "Este site não tem endereço de produção, e não é possível deduzi-lo a partir do endereço do site principal. Execute este site à parte, com --url e --production-url."
+
+msgid "No selected tool can be used on this site: nothing to run."
+msgstr "Nenhuma das ferramentas selecionadas pode ser usada neste site: nada a executar."
+
+msgid "Restore every site of the network? Email, payments, scheduled tasks and the deactivated plugins will act on the outside world again."
+msgstr "Repor todos os sites da rede? O email, os pagamentos, as tarefas agendadas e os plugins desativados vão voltar a comunicar com o exterior."
+
+msgid "Scrambling is not available on multisite networks. Only the guards work there."
+msgstr "O mascaramento não está disponível em redes multisite. Aí só funcionam as proteções."
+
+msgid "Site %1$d: %2$s"
+msgstr "Site %1$d: %2$s"
+
+msgid "Skipped %1$s: %2$s"
+msgstr "Ferramenta ignorada, %1$s: %2$s"
+
+msgid "Skipped: Staging Scrambler is not active on this site."
+msgstr "Ignorado: o Staging Scrambler não está ativo neste site."
+
+msgid "Some sites did not finish: %s. See above."
+msgstr "Alguns sites não terminaram: %s. Ver acima."
+
+msgid "Some sites were not restored: %s. See above."
+msgstr "Alguns sites não foram repostos: %s. Ver acima."
+
+msgid "Staging Scrambler is not active on this site: activate it, then restore this site with --url."
+msgstr "O Staging Scrambler não está ativo neste site: ative-o e depois reponha este site com --url."
+
+msgid "This is a site of a multisite network. Everything on this screen applies to this site only, at its own address. To run or restore the guards on every site at once, use WP-CLI with --network. Scrambling is not available on a network."
+msgstr "Este é um site de uma rede multisite. Tudo neste ecrã se aplica apenas a este site, no seu próprio endereço. Para executar ou repor as proteções em todos os sites de uma vez, use o WP-CLI com --network. O mascaramento não está disponível numa rede."
+
+msgid "Tools (main site)"
+msgstr "Ferramentas (site principal)"
+
+msgid "Type the address of the network's main site, %s, to confirm."
+msgstr "Escreva o endereço do site principal da rede, %s, para confirmar."
+
+msgid "acting"
+msgstr "ativas"
+
+msgid "plugin not active"
+msgstr "plugin inativo"
+
+msgid "wp-config.php is shared by every site of the network: run this tool on the main site."
+msgstr "O wp-config.php é partilhado por todos os sites da rede: execute esta ferramenta no site principal."

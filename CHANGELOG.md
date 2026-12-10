@@ -2,6 +2,7 @@
 
 #### TBA
 * [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
+* [NEW] The guards work on multisite networks, per site, with `--network` in WP-CLI to run, show or restore every site at once. Scrambling stays unavailable on networks
 
 #### 0.1 - 2026-12-08
 * [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched
