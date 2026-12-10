@@ -38,15 +38,15 @@ class GuardsTest extends Staging_Scrambler_TestCase {
 		wp_set_current_user( 0 );
 
 		$cookie_value = hash_hmac( 'sha256', 'cookie', Settings::tool( 'login-wall' )['secret'] );
-		$_COOKIE[ Login_Wall::COOKIE ] = $cookie_value;
+		$_COOKIE[ Login_Wall::cookie_name() ] = $cookie_value;
 		$this->on_teardown(
 			function () {
-				unset( $_COOKIE[ Login_Wall::COOKIE ] );
+				unset( $_COOKIE[ Login_Wall::cookie_name() ] );
 			}
 		);
 		$this->assertTrue( $wall->passes(), 'Guest with the bypass cookie' );
 
-		$_COOKIE[ Login_Wall::COOKIE ] = 'forged';
+		$_COOKIE[ Login_Wall::cookie_name() ] = 'forged';
 		$this->assertFalse( $wall->passes(), 'Guest with a forged cookie' );
 	}
 

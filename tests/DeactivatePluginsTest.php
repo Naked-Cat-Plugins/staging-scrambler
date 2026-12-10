@@ -114,4 +114,40 @@ class DeactivatePluginsTest extends Staging_Scrambler_TestCase {
 		$this->assertTrue( $result['ok'] );
 		$this->assertStringContainsString( 'gone/gone.php', $result['messages'][0] );
 	}
+
+	/**
+	 * On the main site of a network, a known plugin active for the whole network is deactivated and
+	 * activated again for the whole network. Other sites only name it.
+	 */
+	public function test_network_active_plugin() {
+		$this->require_multisite();
+		deactivate_plugins( self::FILE, true, false );
+		activate_plugin( self::FILE, '', true, true );
+		$this->on_teardown(
+			function () {
+				deactivate_plugins( self::FILE, true, true );
+			}
+		);
+		$found = Deactivate_Plugins::found();
+		$this->assertTrue( $found[ self::FILE ]['network'] );
+
+		$site_id = $this->make_site();
+		$this->on_site(
+			$site_id,
+			function () {
+				$this->assertArrayNotHasKey( self::FILE, Deactivate_Plugins::found(), 'Not deactivated from another site' );
+				$this->assertStringContainsString( 'Test dummy', implode( ' ', $this->tool( 'deactivate-plugins' )->dry_run( array() ) ) );
+			}
+		);
+
+		$tool = $this->tool( 'deactivate-plugins' );
+		$this->assertTrue( $tool->apply( array( 'plugins' => array( self::FILE ) ) )['ok'] );
+		$this->assertFalse( is_plugin_active_for_network( self::FILE ) );
+		$this->assertSame( array( self::FILE ), Ledger::get( 'deactivate-plugins' )['network_plugins'] );
+		$this->assertSame( array(), Ledger::get( 'deactivate-plugins' )['plugins'] );
+
+		$this->assertTrue( $tool->restore()['ok'] );
+		$this->assertTrue( is_plugin_active_for_network( self::FILE ) );
+		$this->assertSame( array(), Ledger::get( 'deactivate-plugins' ) );
+	}
 }

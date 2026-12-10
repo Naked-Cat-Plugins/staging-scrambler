@@ -9,6 +9,9 @@
  * A secret bypass link sets a cookie that lets a tester browse as a guest, to test guest checkout.
  * The cookie's name contains "wordpress_no_cache", which the usual server cache rules (Nginx
  * FastCGI cache, WordOps, many hosts) already skip, so pages seen with it are never cached.
+ *
+ * On a multisite network the cookie name ends with the site ID: the sites of a network share the
+ * cookie path, and on a subdomain network the cookie domain too, and each site has its own secret.
  */
 
 namespace NakedCatPlugins\Staging_Scrambler\Tools;
@@ -105,15 +108,25 @@ class Login_Wall extends Tool {
 	}
 
 	/**
+	 * The name of the bypass cookie for this site.
+	 *
+	 * @return string
+	 */
+	public static function cookie_name() {
+		return is_multisite() ? self::COOKIE . '_' . get_current_blog_id() : self::COOKIE;
+	}
+
+	/**
 	 * Whether the request carries a valid bypass cookie.
 	 *
 	 * @return bool
 	 */
 	public function has_bypass_cookie() {
-		if ( '' === $this->secret() || empty( $_COOKIE[ self::COOKIE ] ) ) {
+		$name = self::cookie_name();
+		if ( '' === $this->secret() || empty( $_COOKIE[ $name ] ) ) {
 			return false;
 		}
-		return hash_equals( $this->cookie_value(), sanitize_text_field( wp_unslash( $_COOKIE[ self::COOKIE ] ) ) );
+		return hash_equals( $this->cookie_value(), sanitize_text_field( wp_unslash( $_COOKIE[ $name ] ) ) );
 	}
 
 	/**
@@ -126,10 +139,10 @@ class Login_Wall extends Tool {
 		$token = sanitize_text_field( wp_unslash( $_GET[ self::QUERY_ARG ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$path  = COOKIEPATH ? COOKIEPATH : '/';
 		if ( 'off' === $token ) {
-			setcookie( self::COOKIE, '', time() - YEAR_IN_SECONDS, $path, COOKIE_DOMAIN, is_ssl(), true );
+			setcookie( self::cookie_name(), '', time() - YEAR_IN_SECONDS, $path, COOKIE_DOMAIN, is_ssl(), true );
 		} elseif ( hash_equals( $this->link_token(), $token ) ) {
 			setcookie(
-				self::COOKIE,
+				self::cookie_name(),
 				$this->cookie_value(),
 				array(
 					'expires'  => time() + 30 * DAY_IN_SECONDS,
