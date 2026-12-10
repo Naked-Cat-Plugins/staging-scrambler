@@ -13,6 +13,7 @@ One **Run** with a list of tools. Each tool is a checkbox in **Tools > Staging S
 | Scramble users and orders | `scramble-users-orders` | No | Yes |
 | Scramble comments and reviews | `scramble-comments` | No | Yes |
 | Block email | `block-email` | Restore | Yes |
+| Block outside requests | `block-outbound` | Restore | Yes |
 | Payment gateways in test mode or hidden | `payments` | Restore | Yes |
 | Hold scheduled tasks | `hold-scheduled-tasks` | Restore | Yes |
 | Deactivate known plugins | `deactivate-plugins` | Restore | Yes |
@@ -46,6 +47,7 @@ Author name, email, IP address, browser and website. The text is kept. A comment
 These act while the plugin is active, **only at the address and folder where the copy was confirmed**. If the database is later used at another address (pushed back to production, for example), they switch themselves off and the screen asks for confirmation again. They override settings when they are read and never save them, so Restore has very little to undo.
 
 - **Block email:** `wp_mail()` sends nothing and the last 100 messages are logged on the screen. Plugins that replace `wp_mail()` are named there. Plugins that send through their own service are handled by Deactivate known plugins.
+- **Block outside requests:** WordPress sends no HTTP request to a host outside the allowlist, and the last 100 blocked requests are logged on the screen with their time, method and host. The path, query string, headers and body are never stored. Always allowed: this copy's own hosts (`home_url()` and `site_url()`), `localhost`, `127.0.0.1`, `::1`, and `wordpress.org`, `w.org` and their subdomains, which WordPress calls for updates and translations. Add more with the **Extra allowed hosts** field, `--allow-hosts=api.example.com,*.example.org`, or the `nakedcat_staging_scrambler_allowed_hosts` filter. A leading `*.` allows subdomains, not the host itself. Only requests made through the WordPress HTTP API are covered.
 - **Payments:** each active online gateway is put in **test mode** (only gateways listed in `data/known-gateways.php`), **hidden** (the default for any other gateway) or **left on**. Bank transfer, cheque and cash on delivery are not touched. WooCommerce Subscriptions runs in staging mode, so no renewal charges a real card, and WooCommerce webhooks are not delivered.
 - **Hold scheduled tasks:** WP-Cron and Action Scheduler run only WordPress maintenance tasks and this plugin's own batches. Everything else stays queued; nothing is deleted.
 - **Deactivate known plugins:** newsletters, marketing, invoicing, shipping and sync plugins that would act on real customers or services. The list lives in [`data/known-plugins.php`](data/known-plugins.php); only the ones active on the copy are shown.
@@ -130,6 +132,8 @@ After the scrambling, every table of the site, plugin tables included, is search
 | `nakedcat_staging_scrambler_allowed_cron_hooks` | WP-Cron hooks that keep running |
 | `nakedcat_staging_scrambler_login_wall_passes` | Whether a request passes the login wall |
 | `nakedcat_staging_scrambler_allow_production_request` | Whether a request to the production website is allowed |
+| `nakedcat_staging_scrambler_allowed_hosts` | Hosts that outside requests may reach (array; a leading `*.` matches subdomains) |
+| `nakedcat_staging_scrambler_allow_outbound_request` | Whether one outside request is allowed: `$allowed`, `$url`, `$args` |
 | `nakedcat_staging_scrambler_config_file` | The `wp-config.php` the environment type is written to |
 | `nakedcat_staging_scrambler_fingerprint_path` | The folder that identifies the copy |
 | `nakedcat_staging_scrambler_armed` | Whether the guards act |

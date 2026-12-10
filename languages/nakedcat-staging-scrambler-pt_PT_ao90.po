@@ -637,3 +637,62 @@ msgstr "https://github.com/Naked-Cat-Plugins/staging-scrambler"
 
 msgid "Staging Scrambler"
 msgstr "Staging Scrambler"
+
+msgid "Block outside requests"
+msgstr "Bloquear pedidos externos"
+
+msgid "WordPress sends no HTTP request to a host outside the allowlist (webhooks, API calls, automation services). Blocked requests are logged with their method and host. This copy's own address, localhost and WordPress.org stay allowed."
+msgstr "O WordPress não envia nenhum pedido HTTP para um servidor fora da lista de permitidos (webhooks, chamadas a APIs, serviços de automatização). Os pedidos bloqueados são registados com o método e o servidor. O endereço desta cópia, o localhost e o WordPress.org continuam permitidos."
+
+msgid "Request to %s blocked by Staging Scrambler: the host is not on the allowlist."
+msgstr "Pedido a %s bloqueado pelo Staging Scrambler: o servidor não está na lista de permitidos."
+
+msgid "(unknown host)"
+msgstr "(servidor desconhecido)"
+
+msgid "Invalid --allow-hosts value: use a comma-separated list of hosts."
+msgstr "Valor inválido em --allow-hosts: use uma lista de servidores separados por vírgulas."
+
+msgid "Invalid --allow-hosts value \"%s\": use host names such as api.example.com or *.example.com."
+msgstr "Valor inválido em --allow-hosts \"%s\": use nomes de servidores como api.example.com ou *.example.com."
+
+msgid "Extra allowed hosts"
+msgstr "Servidores permitidos adicionais"
+
+msgid "One host per line. A leading *. allows the subdomains of a host. Always allowed:"
+msgstr "Um servidor por linha. Um *. no início permite os subdomínios de um servidor. Sempre permitidos:"
+
+msgid "Requests to hosts outside the allowlist are blocked and logged with their time, method and host."
+msgstr "Os pedidos a servidores fora da lista de permitidos são bloqueados e registados com a hora, o método e o servidor."
+
+msgid "Stays allowed, this copy: %s"
+msgstr "Continuam permitidos, esta cópia: %s"
+
+msgid "Stays allowed, this machine: %s"
+msgstr "Continuam permitidos, esta máquina: %s"
+
+msgid "Stays allowed, WordPress updates and translations: %s"
+msgstr "Continuam permitidos, atualizações e traduções do WordPress: %s"
+
+msgid "Stays allowed, added by option or filter: %s"
+msgstr "Continuam permitidos, adicionados por opção ou filtro: %s"
+
+msgid "No other host is allowed. Add hosts with --allow-hosts or the nakedcat_staging_scrambler_allowed_hosts filter."
+msgstr "Nenhum outro servidor é permitido. Adicione servidores com --allow-hosts ou com o filtro nakedcat_staging_scrambler_allowed_hosts."
+
+msgid "Blocked outside requests"
+msgstr "Pedidos externos bloqueados"
+
+msgid "No outside request blocked yet."
+msgstr "Ainda não foi bloqueado nenhum pedido externo."
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Host"
+msgstr "Servidor"
+
+msgid "on, %d request blocked"
+msgid_plural "on, %d requests blocked"
+msgstr[0] "ativo, %d pedido bloqueado"
+msgstr[1] "ativo, %d pedidos bloqueados"

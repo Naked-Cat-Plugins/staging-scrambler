@@ -21,7 +21,7 @@ if ( ! empty( $nakedcat_staging_scrambler_ledger['environment-type']['file'] ) )
 	}
 }
 
-foreach ( array( 'settings', 'ledger', 'history', 'mail_log', 'job', 'run_key', 'job_lock', 'report' ) as $nakedcat_staging_scrambler_option ) {
+foreach ( array( 'settings', 'ledger', 'history', 'mail_log', 'outbound_log', 'job', 'run_key', 'job_lock', 'report' ) as $nakedcat_staging_scrambler_option ) {
 	delete_option( 'nakedcat_staging_scrambler_' . $nakedcat_staging_scrambler_option );
 }
 

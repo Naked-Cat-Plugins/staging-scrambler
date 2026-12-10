@@ -39,7 +39,7 @@ class RunnerTest extends Staging_Scrambler_TestCase {
 	public function test_default_tools() {
 		$runner = new Runner( $this->plugin() );
 		$this->assertSame(
-			array( 'scramble-users-orders', 'scramble-comments', 'block-email', 'payments', 'hold-scheduled-tasks', 'deactivate-plugins', 'discourage-search', 'login-wall', 'environment-type' ),
+			array( 'scramble-users-orders', 'scramble-comments', 'block-email', 'block-outbound', 'payments', 'hold-scheduled-tasks', 'deactivate-plugins', 'discourage-search', 'login-wall', 'environment-type' ),
 			$runner->default_tool_ids()
 		);
 	}
