@@ -1,6 +1,7 @@
 # Changelog
 
 #### TBA
+* [NEW] Block outside requests: the copy sends no HTTP request to a host outside an allowlist (its own address, localhost and WordPress.org, plus hosts added in the options, with `--allow-hosts` or with a filter), and logs the last 100 blocked requests with their method and host
 * [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
 
 #### 0.1 - 2026-12-08
