@@ -7,6 +7,7 @@
 * [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
 * [NEW] The guards work on multisite networks, per site, with `--network` in WP-CLI to run, show or restore every site at once. `run --network` lists the sites it arms and asks before the first one. Scrambling stays unavailable on networks
 * [DEV] The known plugins list can name user meta keys to delete (`user_meta`) and plugins that stay active (`deactivate` set to false), and the README table of known plugins is built from it with `bin/known-plugins-table.php`
+* [DEV] Tests for the `--network` commands, run against a stand-in for WP-CLI, covering the plan, the question before arming, each site's own run and restore
 
 #### 0.1 - 2026-12-08
 * [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched

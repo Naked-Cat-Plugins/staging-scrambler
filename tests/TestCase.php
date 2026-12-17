@@ -9,6 +9,7 @@
  * @package NakedCatPlugins\Staging_Scrambler
  */
 
+use NakedCatPlugins\Staging_Scrambler\CLI;
 use NakedCatPlugins\Staging_Scrambler\Plugin;
 
 /**
@@ -142,5 +143,62 @@ abstract class Staging_Scrambler_TestCase extends NakedCat_Tests_TestCase {
 			}
 		);
 		return $dir;
+	}
+
+	/**
+	 * Make the plugin active on these sites only, for this test.
+	 *
+	 * @param int[] $site_ids Site IDs.
+	 */
+	protected function set_active_sites( $site_ids ) {
+		$basename = plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE );
+		add_filter(
+			'pre_option_active_plugins',
+			function () use ( $site_ids, $basename ) {
+				return in_array( get_current_blog_id(), $site_ids, true ) ? array( $basename ) : array();
+			}
+		);
+		add_filter(
+			'pre_site_option_active_sitewide_plugins',
+			function () {
+				return array();
+			}
+		);
+	}
+
+	/**
+	 * Call a protected method of the WP-CLI command, which runs without WP-CLI loaded.
+	 *
+	 * @param string $method  Method name.
+	 * @param mixed  ...$args Arguments.
+	 * @return mixed
+	 */
+	protected function call_cli( $method, ...$args ) {
+		$cli = new CLI( $this->plugin() );
+		return Closure::bind(
+			function () use ( $method, $args ) {
+				return $this->$method( ...$args );
+			},
+			$cli,
+			CLI::class
+		)();
+	}
+
+	/**
+	 * Make the network's site list this one, as the WP-CLI commands see it: the main site and
+	 * these sites, so a real site of the install is never run, and the output is the same
+	 * everywhere.
+	 *
+	 * @param int[] $site_ids Site IDs, the main site first.
+	 */
+	protected function limit_sites( $site_ids ) {
+		add_filter(
+			'sites_pre_query',
+			function ( $site_data, $query ) use ( $site_ids ) {
+				return 'ids' === $query->query_vars['fields'] ? $site_ids : array_map( 'get_site', $site_ids );
+			},
+			10,
+			2
+		);
 	}
 }
