@@ -7,7 +7,6 @@
  */
 
 use NakedCatPlugins\Staging_Scrambler\Admin;
-use NakedCatPlugins\Staging_Scrambler\CLI;
 use NakedCatPlugins\Staging_Scrambler\Environment;
 use NakedCatPlugins\Staging_Scrambler\Plugin;
 use NakedCatPlugins\Staging_Scrambler\Runner;
@@ -331,27 +330,6 @@ class MultisiteTest extends Staging_Scrambler_TestCase {
 	}
 
 	/**
-	 * Make the plugin active on these sites only, for this test.
-	 *
-	 * @param int[] $site_ids Site IDs.
-	 */
-	private function set_active_sites( $site_ids ) {
-		$basename = plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE );
-		add_filter(
-			'pre_option_active_plugins',
-			function () use ( $site_ids, $basename ) {
-				return in_array( get_current_blog_id(), $site_ids, true ) ? array( $basename ) : array();
-			}
-		);
-		add_filter(
-			'pre_site_option_active_sitewide_plugins',
-			function () {
-				return array();
-			}
-		);
-	}
-
-	/**
 	 * The plan of run --network, keyed by site ID.
 	 *
 	 * @param string $main_address    The main site's address.
@@ -365,23 +343,5 @@ class MultisiteTest extends Staging_Scrambler_TestCase {
 			$plan[ (int) $row['site']->blog_id ] = $row;
 		}
 		return $plan;
-	}
-
-	/**
-	 * Call a protected method of the WP-CLI command, which runs without WP-CLI loaded.
-	 *
-	 * @param string $method  Method name.
-	 * @param mixed  ...$args Arguments.
-	 * @return mixed
-	 */
-	private function call_cli( $method, ...$args ) {
-		$cli = new CLI( $this->plugin() );
-		return Closure::bind(
-			function () use ( $method, $args ) {
-				return $this->$method( ...$args );
-			},
-			$cli,
-			CLI::class
-		)();
 	}
 }
