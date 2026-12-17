@@ -30,6 +30,15 @@ abstract class Scramble_Tool extends Tool {
 	}
 
 	/**
+	 * Not on a multisite network: the scrambling and its final report work on one site's tables.
+	 *
+	 * @return string
+	 */
+	public function unavailable_reason() {
+		return is_multisite() ? __( 'Scrambling is not available on multisite networks. Only the guards work there.', 'nakedcat-staging-scrambler' ) : '';
+	}
+
+	/**
 	 * The steps and how many rows each one will go through.
 	 *
 	 * @param array $options The options.
@@ -55,6 +64,10 @@ abstract class Scramble_Tool extends Tool {
 	 * @return string[]
 	 */
 	public function dry_run( $options ) {
+		$unavailable = $this->unavailable_reason();
+		if ( '' !== $unavailable ) {
+			return array( $unavailable );
+		}
 		$lines = array();
 		foreach ( $this->steps( $options ) as $step ) {
 			$lines[] = number_format_i18n( $step['total'] ) . ' ' . $step['label'];
