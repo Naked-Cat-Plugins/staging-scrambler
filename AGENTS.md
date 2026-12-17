@@ -80,8 +80,9 @@ wp nakedcat-staging-scrambler status --format=json
 The guards work on a multisite network; the scrambling does not (`scramble-users-orders` and `scramble-comments` report why in `status`). Everything is per site: pass `--url=<site>` to work on one site, as with any WP-CLI command.
 
 - Each site is confirmed at its own address and has its own production address. Check every site with `wp nakedcat-staging-scrambler status --network`.
-- `run --network` confirms every site where the plugin is active, using the main site's address in `--confirm-url`. Sites at another domain need their own run with `--url` and `--production-url`: the command says which. Run `run --network --dry-run` first and report its table of sites to the person: every site marked "confirmed and armed" is armed by the one typed address.
-- Only subdirectory networks are tested. On a subdomain network, with mapped domains or with WooCommerce on a network, tell the person, and check every site with `status --network` after the run.
+- `run --network` confirms every site where the plugin is active, using the main site's address in `--confirm-url`. Sites at another domain need their own run with `--url` and `--production-url`: the command says which. Run `run --network --dry-run --production-url=<production address>` first and report its table of sites to the person: every site marked "confirmed and armed" is armed by the one typed address. Without `--production-url`, a copy with no saved production address shows every site as needing one.
+- The real `run --network` asks before it arms the first site. Pass `--yes` only after the person agreed to the table of sites.
+- The `--network` commands are tested on subdirectory networks only; the PHPUnit tests also pass on a subdomain network. On a subdomain network, with mapped domains or with WooCommerce on a network, tell the person, and check every site with `status --network` after the run.
 - `environment-type` and plugins active for the whole network are handled on the main site only. They affect every site.
 - `restore --network` restores every site; the same rule about asking first applies.
 
@@ -102,6 +103,7 @@ The guards work on a multisite network; the scrambling does not (`scramble-users
 | `--rotate-bypass` | New login wall bypass link |
 | `--resume` / `--stop` | Go on with, or stop, an unfinished scrambling job |
 | `--network` | Multisite: run, show (`status`) or restore every site |
+| `--yes` | `run --network` and `restore`: go on without asking |
 | `--skip-unavailable` | Leave out selected tools this site cannot use, instead of refusing |
 
 Tool IDs: `scramble-users-orders`, `scramble-comments`, `block-email`, `block-outbound`, `payments`, `hold-scheduled-tasks`, `deactivate-plugins`, `discourage-search`, `login-wall`, `environment-type`.

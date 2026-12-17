@@ -15,6 +15,8 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * Remove what the plugin keeps on the current site.
  */
 function nakedcat_staging_scrambler_uninstall_site() {
+	global $wpdb;
+
 	$ledger = get_option( 'nakedcat_staging_scrambler_ledger', array() );
 	if ( ! empty( $ledger['environment-type']['file'] ) ) {
 		$file = $ledger['environment-type']['file'];
@@ -32,7 +34,6 @@ function nakedcat_staging_scrambler_uninstall_site() {
 	}
 
 	// The hashes of original emails, kept only while a scrambling job runs.
-	global $wpdb;
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}nakedcat_staging_scrambler_originals" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange
 
 	if ( function_exists( 'as_unschedule_all_actions' ) ) {

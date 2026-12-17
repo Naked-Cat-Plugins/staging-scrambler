@@ -119,15 +119,17 @@ On a multisite network, the guards work and the scrambling does not: the two scr
 With WP-CLI, `--url` picks one site. `--network` runs `run` or `restore` on every site where the plugin is active, each in its own process as with `--url`, and `status --network` shows one line per site:
 
 ```bash
+# What the run would do on every site.
+wp nakedcat-staging-scrambler run --network --dry-run --production-url=example.com
 # Every site, confirmed with the main site's address.
 wp nakedcat-staging-scrambler run --network --confirm-url=staging.example.com --production-url=example.com
 wp nakedcat-staging-scrambler status --network
 wp nakedcat-staging-scrambler restore --network
 ```
 
-Before any site runs, `run --network` prints a table of every site: its address, the production address it gets, and whether it is confirmed and armed or left out. The dry run prints the same table, so check it there first. With `--network`, each site is confirmed at its own address. A site without a saved production address gets one from the main site's: `staging.example.com/shop` becomes `example.com/shop`, and `shop.staging.example.com` becomes `shop.example.com`. A site at another domain needs its own run with `--url` and `--production-url`. Tools a site cannot use are left out there, with a note.
+Before any site runs, `run --network` prints a table of every site: its address, the production address it gets, and whether it is confirmed and armed or left out. The dry run prints the same table, so check it there first. Give the dry run `--production-url` too when the main site has no production address yet: without it, every site without a saved production address shows "no production address yet". After the table, the run asks before it arms the first site; `--yes` arms them without asking. With `--network`, each site is confirmed at its own address. A site without a saved production address gets one from the main site's: `staging.example.com/shop` becomes `example.com/shop`, and `shop.staging.example.com` becomes `shop.example.com`. A site at another domain needs its own run with `--url` and `--production-url`. Tools a site cannot use are left out there, with a note.
 
-**Tested on subdirectory networks only.** Subdomain networks, sites at mapped domains and WooCommerce on a network are not tested yet. On those, check every site with `status --network` after the run, and do not rely on the guards before you have checked them.
+**The `--network` commands are tested on subdirectory networks only.** The automated tests also pass on a subdomain network. Sites at mapped domains and WooCommerce on a network are not tested yet. On a subdomain network and on those, check every site with `status --network` after the run, and do not rely on the guards before you have checked them.
 
 ## The final report
 

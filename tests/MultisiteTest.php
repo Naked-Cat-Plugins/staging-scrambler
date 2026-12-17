@@ -6,7 +6,10 @@
  * @package NakedCatPlugins\Staging_Scrambler
  */
 
+use NakedCatPlugins\Staging_Scrambler\Admin;
+use NakedCatPlugins\Staging_Scrambler\CLI;
 use NakedCatPlugins\Staging_Scrambler\Environment;
+use NakedCatPlugins\Staging_Scrambler\Plugin;
 use NakedCatPlugins\Staging_Scrambler\Runner;
 use NakedCatPlugins\Staging_Scrambler\Settings;
 use NakedCatPlugins\Staging_Scrambler\Tools\Login_Wall;
@@ -164,5 +167,221 @@ class MultisiteTest extends Staging_Scrambler_TestCase {
 				$this->assertNotSame( $main, Login_Wall::cookie_name() );
 			}
 		);
+	}
+
+	/**
+	 * On a network, the screen is for super admins only.
+	 */
+	public function test_capability() {
+		$this->assertSame( is_multisite() ? 'manage_network_options' : 'manage_options', Admin::capability() );
+	}
+
+	/**
+	 * The plugin is active on a site when it is activated there, or on a network when it is
+	 * network activated.
+	 */
+	public function test_is_active_on_site() {
+		$basename  = plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE );
+		$site_list = array();
+		$sitewide  = array();
+		add_filter(
+			'pre_option_active_plugins',
+			function () use ( &$site_list ) {
+				return $site_list;
+			}
+		);
+		add_filter(
+			'pre_site_option_active_sitewide_plugins',
+			function () use ( &$sitewide ) {
+				return $sitewide;
+			}
+		);
+		$this->assertFalse( Plugin::is_active_on_site(), 'Not active' );
+
+		$site_list = array( $basename );
+		$this->assertTrue( Plugin::is_active_on_site(), 'Active on the site' );
+
+		$site_list = array();
+		$sitewide  = array( $basename => time() );
+		$this->assertSame( is_multisite(), Plugin::is_active_on_site(), 'Network activated counts on a network only' );
+	}
+
+	/**
+	 * The plan of run --network: which sites are armed, at which production address.
+	 */
+	public function test_network_plan() {
+		$this->require_multisite();
+		$site_id      = $this->make_site();
+		$main_id      = get_main_site_id();
+		$main_address = Environment::current_address();
+		$site_address = $this->on_site( $site_id, array( Environment::class, 'current_address' ) );
+		$derived      = Environment::derive_production_address( $site_address, $main_address, 'example.com' );
+		$this->assertNotSame( '', $derived, 'The test site gets a production address from the main site\'s' );
+		$this->set_active_sites( array( $main_id, $site_id ) );
+
+		$plan = $this->network_plan( $main_address, '', false );
+		$this->assertSame( $main_id, (int) reset( $plan )['site']->blog_id, 'The main site comes first' );
+		$this->assertSame( 'needs-production', $plan[ $main_id ]['plan'], 'Fresh copy: the main site needs --production-url' );
+		$this->assertSame( 'needs-production', $plan[ $site_id ]['plan'], 'Fresh copy: the other sites need it too' );
+
+		$plan = $this->network_plan( $main_address, 'example.com', true );
+		$this->assertSame( array( 'example.com', 'arm' ), array( $plan[ $main_id ]['production'], $plan[ $main_id ]['plan'] ), 'Main site armed at the typed address' );
+		$this->assertSame( array( $derived, 'arm' ), array( $plan[ $site_id ]['production'], $plan[ $site_id ]['plan'] ), 'Other site armed at the derived address' );
+
+		$this->on_site(
+			$site_id,
+			function () {
+				Environment::confirm( 'saved.example.com' );
+			}
+		);
+		$plan = $this->network_plan( $main_address, 'example.com', false );
+		$this->assertSame( 'saved.example.com', $plan[ $site_id ]['production'], 'Without --production-url, the saved address stays' );
+		$plan = $this->network_plan( $main_address, 'example.com', true );
+		$this->assertSame( $derived, $plan[ $site_id ]['production'], 'With --production-url, the derived address replaces the saved one' );
+
+		$plan = $this->network_plan( 'unrelated.example.org', 'example.com', true );
+		$this->assertSame( 'no-production', $plan[ $main_id ]['plan'], 'No address can be worked out: left out' );
+
+		$this->set_active_sites( array( $main_id ) );
+		$plan = $this->network_plan( $main_address, 'example.com', true );
+		$this->assertSame( 'inactive', $plan[ $site_id ]['plan'], 'Plugin not active: left out' );
+	}
+
+	/**
+	 * The rows of status --network show each site's own state.
+	 */
+	public function test_network_status() {
+		$this->require_multisite();
+		$site_id = $this->make_site();
+		$main_id = get_main_site_id();
+		$this->set_active_sites( array( $main_id, $site_id ) );
+		Environment::confirm( 'example.com' );
+		$this->tool( 'discourage-search' )->apply( array() );
+
+		$rows = $this->call_cli( 'network_status' );
+		$this->assertSame( $main_id, reset( $rows )['site_id'], 'The main site comes first' );
+		$rows = array_column( $rows, null, 'site_id' );
+
+		$main = $rows[ $main_id ];
+		$this->assertSame( Environment::current_address(), $main['address'] );
+		$this->assertSame( 'example.com', $main['production_address'] );
+		$this->assertTrue( $main['plugin_active'] );
+		$this->assertTrue( $main['confirmed'] );
+		$this->assertTrue( $main['armed'] );
+		$this->assertSame( '', $main['refusal_reason'] );
+		$this->assertContains( 'discourage-search', $main['guards_on'] );
+
+		$site = $rows[ $site_id ];
+		$this->assertSame( '', $site['production_address'] );
+		$this->assertFalse( $site['confirmed'] );
+		$this->assertFalse( $site['armed'] );
+		$this->assertSame( array(), $site['guards_on'], 'Guards are per site' );
+	}
+
+	/**
+	 * Uninstalling removes the plugin's options from every site of the network.
+	 */
+	public function test_uninstall_every_site() {
+		global $wpdb;
+		$this->require_multisite();
+		$originals = $wpdb->prefix . 'nakedcat_staging_scrambler_originals';
+		$found     = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $originals ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( null !== $found ) {
+			$this->markTestSkipped( 'A scrambling job keeps its table on this install.' );
+		}
+		if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( 'nakedcat_staging_scrambler_batch', null, 'nakedcat-staging-scrambler' ) ) {
+			$this->markTestSkipped( 'A scrambling job is scheduled on this install.' );
+		}
+		$site_id = $this->make_site();
+		$sites   = array( get_main_site_id(), $site_id );
+
+		// Uninstall walks every site: keep it to the main site, whose options are put aside, and the test site.
+		add_filter(
+			'sites_pre_query',
+			function ( $site_data, $query ) use ( $sites ) {
+				return 'ids' === $query->query_vars['fields'] ? $sites : $site_data;
+			},
+			10,
+			2
+		);
+		foreach ( $sites as $id ) {
+			$this->on_site(
+				$id,
+				function () {
+					Environment::confirm( 'example.com' );
+					update_option( 'nakedcat_staging_scrambler_outbound_log', array( 'test' ) );
+				}
+			);
+		}
+
+		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+			define( 'WP_UNINSTALL_PLUGIN', plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE ) );
+		}
+		require dirname( __DIR__ ) . '/uninstall.php';
+
+		foreach ( $sites as $id ) {
+			$this->on_site(
+				$id,
+				function () use ( $id ) {
+					$this->assertSame( '', Environment::production_address(), "Site $id: production address removed" );
+					$this->assertFalse( get_option( 'nakedcat_staging_scrambler_outbound_log' ), "Site $id: outbound log removed" );
+				}
+			);
+		}
+	}
+
+	/**
+	 * Make the plugin active on these sites only, for this test.
+	 *
+	 * @param int[] $site_ids Site IDs.
+	 */
+	private function set_active_sites( $site_ids ) {
+		$basename = plugin_basename( NAKEDCAT_STAGING_SCRAMBLER_FILE );
+		add_filter(
+			'pre_option_active_plugins',
+			function () use ( $site_ids, $basename ) {
+				return in_array( get_current_blog_id(), $site_ids, true ) ? array( $basename ) : array();
+			}
+		);
+		add_filter(
+			'pre_site_option_active_sitewide_plugins',
+			function () {
+				return array();
+			}
+		);
+	}
+
+	/**
+	 * The plan of run --network, keyed by site ID.
+	 *
+	 * @param string $main_address    The main site's address.
+	 * @param string $main_production The main site's production address.
+	 * @param bool   $typed           Whether --production-url was given.
+	 * @return array[]
+	 */
+	private function network_plan( $main_address, $main_production, $typed ) {
+		$plan = array();
+		foreach ( $this->call_cli( 'network_plan', $main_address, $main_production, $typed ) as $row ) {
+			$plan[ (int) $row['site']->blog_id ] = $row;
+		}
+		return $plan;
+	}
+
+	/**
+	 * Call a protected method of the WP-CLI command, which runs without WP-CLI loaded.
+	 *
+	 * @param string $method  Method name.
+	 * @param mixed  ...$args Arguments.
+	 * @return mixed
+	 */
+	private function call_cli( $method, ...$args ) {
+		$cli = new CLI( $this->plugin() );
+		return Closure::bind(
+			function () use ( $method, $args ) {
+				return $this->$method( ...$args );
+			},
+			$cli,
+			CLI::class
+		)();
 	}
 }

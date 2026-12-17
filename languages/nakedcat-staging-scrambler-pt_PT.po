@@ -766,8 +766,14 @@ msgid_plural "on, %d requests blocked"
 msgstr[0] "activo, %d pedido bloqueado"
 msgstr[1] "activo, %d pedidos bloqueados"
 
-msgid "The main site has no production address yet. The run needs --production-url, and the other sites' production addresses are worked out from it."
-msgstr "O site principal ainda não tem endereço de produção. A execução precisa de --production-url, e os endereços de produção dos outros sites são deduzidos a partir dele."
+msgid "The main site has no production address yet. Run the dry run again with --production-url to see which sites the run arms: the other sites' production addresses are worked out from it."
+msgstr "O site principal ainda não tem endereço de produção. Execute de novo a simulação com --production-url para ver em que sites a execução activa as protecções: os endereços de produção dos outros sites são deduzidos a partir dele."
+
+msgid "Confirm and arm these sites?"
+msgstr "Confirmar estes sites e activar as suas protecções?"
+
+msgid "no production address yet: add --production-url"
+msgstr "ainda sem endereço de produção: adicione --production-url"
 
 msgid "Confirmed and armed: %s"
 msgstr "Confirmados e com as protecções activas: %s"

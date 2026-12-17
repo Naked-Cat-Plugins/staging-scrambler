@@ -147,7 +147,11 @@ class CLI {
 	 * main site's: the same path for a subdirectory site, the same subdomain for a subdomain site.
 	 * A site at another domain needs its own run with --url and --production-url. Sets
 	 * --skip-unavailable. Prints the sites it confirms and arms, and the production address of
-	 * each, before any site runs; the dry run prints the same list.
+	 * each, then asks before any site runs; the dry run prints the same list. On a copy where the
+	 * main site has no production address yet, give --production-url to the dry run too.
+	 *
+	 * [--yes]
+	 * : With --network: arm the sites without asking first.
 	 *
 	 * [--skip-unavailable]
 	 * : Leave out the selected tools that cannot be used on this site, with a note, instead of
@@ -160,7 +164,7 @@ class CLI {
 	 *     $ wp nakedcat-staging-scrambler run --resume
 	 *     $ wp nakedcat-staging-scrambler run --tools=payments --gateways=stripe:test,my_gateway:hide --confirm-url=staging.example.com
 	 *     $ wp nakedcat-staging-scrambler run --skip=login-wall,environment-type --deactivate=none --confirm-url=staging.example.com
-	 *     $ wp nakedcat-staging-scrambler run --network --dry-run
+	 *     $ wp nakedcat-staging-scrambler run --network --dry-run --production-url=example.com
 	 *     $ wp nakedcat-staging-scrambler run --network --confirm-url=staging.example.com --production-url=example.com
 	 *
 	 * @param array $args       Positional arguments.
@@ -618,7 +622,8 @@ class CLI {
 	 * Run on every site of the network.
 	 *
 	 * The plan (which sites are confirmed and armed, and at which production address) is printed
-	 * before any site runs, in the dry run and in the real run, so no site is armed unseen.
+	 * before any site runs, in the dry run and in the real run, so no site is armed unseen. The real
+	 * run then asks before the first site, unless --yes is given.
 	 *
 	 * @param array $assoc_args The arguments.
 	 */
@@ -644,12 +649,15 @@ class CLI {
 			}
 		}
 		if ( '' === $main_production ) {
-			WP_CLI::warning( __( 'The main site has no production address yet. The run needs --production-url, and the other sites\' production addresses are worked out from it.', 'nakedcat-staging-scrambler' ) );
+			WP_CLI::warning( __( 'The main site has no production address yet. Run the dry run again with --production-url to see which sites the run arms: the other sites\' production addresses are worked out from it.', 'nakedcat-staging-scrambler' ) );
 		}
 		$plan = $this->network_plan( $main_address, $main_production, $typed );
 		$this->print_network_plan( $plan, $dry_run );
+		if ( ! $dry_run ) {
+			WP_CLI::confirm( __( 'Confirm and arm these sites?', 'nakedcat-staging-scrambler' ), $assoc_args );
+		}
 		$child = $assoc_args;
-		unset( $child['network'], $child['confirm-url'], $child['production-url'] );
+		unset( $child['network'], $child['confirm-url'], $child['production-url'], $child['yes'] );
 		$child['skip-unavailable'] = true;
 		$armed                     = array();
 		$failed                    = array();
@@ -662,7 +670,7 @@ class CLI {
 			}
 			$site_args = $child;
 			if ( ! $dry_run ) {
-				if ( 'no-production' === $row['plan'] ) {
+				if ( 'arm' !== $row['plan'] ) {
 					WP_CLI::warning( __( 'No production address for this site, and none can be worked out from the main site\'s. Run this site on its own, with --url and --production-url.', 'nakedcat-staging-scrambler' ) );
 					$failed[] = $row['address'];
 					continue;
@@ -707,7 +715,8 @@ class CLI {
 	 * @param string $main_production The main site's production address.
 	 * @param bool   $typed           Whether --production-url was given.
 	 * @return array[] One row per site, the main site first: site, address, production, and plan
-	 *                 (arm, inactive or no-production).
+	 *                 (arm, inactive, no-production, or needs-production when the main site has
+	 *                 no production address to work one out from).
 	 */
 	protected function network_plan( $main_address, $main_production, $typed ) {
 		$plan = array();
@@ -724,6 +733,8 @@ class CLI {
 			$row_plan = 'arm';
 			if ( ! $active ) {
 				$row_plan = 'inactive';
+			} elseif ( '' === $production && '' === $main_production ) {
+				$row_plan = 'needs-production';
 			} elseif ( '' === $production ) {
 				$row_plan = 'no-production';
 			}
@@ -761,6 +772,9 @@ class CLI {
 				case 'no-production':
 					$label = __( 'left out: no production address, run it with --url and --production-url', 'nakedcat-staging-scrambler' );
 					break;
+				case 'needs-production':
+					$label = __( 'no production address yet: add --production-url', 'nakedcat-staging-scrambler' );
+					break;
 				default:
 					$label = $row['plan'];
 					break;
@@ -782,27 +796,7 @@ class CLI {
 	 */
 	protected function status_network( $assoc_args ) {
 		$this->require_network();
-		$rows = array();
-		foreach ( $this->network_sites() as $site ) {
-			switch_to_blog( (int) $site->blog_id );
-			$on = array();
-			foreach ( $this->plugin->tools() as $id => $tool ) {
-				if ( $tool->reversible() && $tool->is_enabled() ) {
-					$on[] = $id;
-				}
-			}
-			$rows[] = array(
-				'site_id'            => (int) $site->blog_id,
-				'address'            => Environment::current_address(),
-				'production_address' => Environment::production_address(),
-				'plugin_active'      => Plugin::is_active_on_site(),
-				'confirmed'          => Environment::is_confirmed(),
-				'armed'              => Environment::is_armed(),
-				'refusal_reason'     => Environment::refusal_reason(),
-				'guards_on'          => $on,
-			);
-			restore_current_blog();
-		}
+		$rows = $this->network_status();
 		if ( 'json' === ( isset( $assoc_args['format'] ) ? $assoc_args['format'] : 'table' ) ) {
 			WP_CLI::log( (string) wp_json_encode( $rows, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
 			return;
@@ -829,6 +823,38 @@ class CLI {
 			);
 		}
 		WP_CLI\Utils\format_items( 'table', $table, array( 'site', 'address', 'production', 'guards', 'on' ) );
+	}
+
+	/**
+	 * The state of every site of the network, the main site first.
+	 *
+	 * @return array[] One row per site: site_id, address, production_address, plugin_active,
+	 *                 confirmed, armed, refusal_reason and guards_on (the reversible tools that
+	 *                 are on).
+	 */
+	protected function network_status() {
+		$rows = array();
+		foreach ( $this->network_sites() as $site ) {
+			switch_to_blog( (int) $site->blog_id );
+			$on = array();
+			foreach ( $this->plugin->tools() as $id => $tool ) {
+				if ( $tool->reversible() && $tool->is_enabled() ) {
+					$on[] = $id;
+				}
+			}
+			$rows[] = array(
+				'site_id'            => (int) $site->blog_id,
+				'address'            => Environment::current_address(),
+				'production_address' => Environment::production_address(),
+				'plugin_active'      => Plugin::is_active_on_site(),
+				'confirmed'          => Environment::is_confirmed(),
+				'armed'              => Environment::is_armed(),
+				'refusal_reason'     => Environment::refusal_reason(),
+				'guards_on'          => $on,
+			);
+			restore_current_blog();
+		}
+		return $rows;
 	}
 
 	/**

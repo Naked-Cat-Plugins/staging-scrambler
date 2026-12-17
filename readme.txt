@@ -70,7 +70,7 @@ No. Make a backup of the copy before running it. The other tools are undone with
 
 = Does it work on multisite? =
 
-The guards do, the scrambling does not. Each site is confirmed at its own address and has its own production address and guards. Environment type and plugins active for the whole network are handled from the main site. With WP-CLI, `--network` runs, shows or restores every site at once, and lists the sites it confirms before it runs. Only subdirectory networks are tested: subdomain networks, mapped domains and WooCommerce on a network are not tested yet.
+The guards do, the scrambling does not. Each site is confirmed at its own address and has its own production address and guards. Environment type and plugins active for the whole network are handled from the main site. With WP-CLI, `--network` runs, shows or restores every site at once, lists the sites it confirms and asks before it runs. Give the dry run `--production-url` too when the main site has no production address yet. The `--network` commands are tested on subdirectory networks, and the automated tests also pass on a subdomain network. Mapped domains and WooCommerce on a network are not tested yet.
 
 = Are staff accounts scrambled? =
 
@@ -80,7 +80,7 @@ No. Accounts that can edit posts or manage WooCommerce are kept, with their orde
 
 = TBA =
 * [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
-* [NEW] The guards work on multisite networks, per site, with `--network` in WP-CLI to run, show or restore every site at once. Scrambling stays unavailable on networks
+* [NEW] The guards work on multisite networks, per site, with `--network` in WP-CLI to run, show or restore every site at once. `run --network` lists the sites it arms and asks before the first one. Scrambling stays unavailable on networks
 
 = 0.1 - 2026-12-08 =
 * [NEW] Scramble customer accounts, orders, order notes, comments and reviews with fake names, emails, phone numbers and addresses that stay the same for the same person everywhere, keeping staff accounts and their orders untouched
