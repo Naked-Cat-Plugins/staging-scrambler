@@ -12,6 +12,7 @@ use NakedCatPlugins\Staging_Scrambler\Job;
 use NakedCatPlugins\Staging_Scrambler\Ledger;
 use NakedCatPlugins\Staging_Scrambler\Survivor_Report;
 use NakedCatPlugins\Staging_Scrambler\Tools\Block_Email;
+use NakedCatPlugins\Staging_Scrambler\Tools\Block_Outbound;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,6 +26,7 @@ $nss_production = isset( $form['production_url'] ) && '' !== $form['production_u
 $nss_selected   = isset( $form['tools'] ) ? (array) $form['tools'] : ( new \NakedCatPlugins\Staging_Scrambler\Runner( $nss_plugin ) )->default_tool_ids();
 $nss_history    = Ledger::history();
 $nss_mail_log   = Block_Email::get_log();
+$nss_out_log    = Block_Outbound::get_log();
 $nss_job        = Job::get();
 $nss_report     = Job::last_report();
 $nss_running    = $nss_job && 'running' === $nss_job['status'];
@@ -288,6 +290,20 @@ $nss_any_on     = (bool) array_filter(
 			<tbody>
 			<?php foreach ( array_slice( $nss_mail_log, 0, 20 ) as $nss_mail ) : ?>
 				<tr><td><?php echo esc_html( wp_date( 'Y-m-d H:i', $nss_mail['time'] ) ); ?></td><td><?php echo esc_html( $nss_mail['to'] ); ?></td><td><?php echo esc_html( $nss_mail['subject'] ); ?></td></tr>
+			<?php endforeach; ?>
+			</tbody>
+		</table>
+	<?php endif; ?>
+
+	<h2><?php esc_html_e( 'Blocked outside requests', 'nakedcat-staging-scrambler' ); ?></h2>
+	<?php if ( ! $nss_out_log ) : ?>
+		<p><?php esc_html_e( 'No outside request blocked yet.', 'nakedcat-staging-scrambler' ); ?></p>
+	<?php else : ?>
+		<table class="widefat striped">
+			<thead><tr><th><?php esc_html_e( 'Date', 'nakedcat-staging-scrambler' ); ?></th><th><?php esc_html_e( 'Method', 'nakedcat-staging-scrambler' ); ?></th><th><?php esc_html_e( 'Host', 'nakedcat-staging-scrambler' ); ?></th></tr></thead>
+			<tbody>
+			<?php foreach ( array_slice( $nss_out_log, 0, 20 ) as $nss_request ) : ?>
+				<tr><td><?php echo esc_html( wp_date( 'Y-m-d H:i', $nss_request['time'] ) ); ?></td><td><?php echo esc_html( $nss_request['method'] ); ?></td><td><?php echo esc_html( '' !== $nss_request['host'] ? $nss_request['host'] : '-' ); ?></td></tr>
 			<?php endforeach; ?>
 			</tbody>
 		</table>

@@ -111,6 +111,7 @@ class Plugin {
 				new Tools\Scramble_Users_Orders(),
 				new Tools\Scramble_Comments(),
 				new Tools\Block_Email(),
+				new Tools\Block_Outbound(),
 				new Tools\Payments(),
 				new Tools\Hold_Scheduled_Tasks(),
 				new Tools\Deactivate_Plugins(),

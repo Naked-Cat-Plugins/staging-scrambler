@@ -70,6 +70,7 @@ wp nakedcat-staging-scrambler status --format=json
 - **Never print, log or copy original personal data**, including from the report's tables.
 - **Never run `restore` unless asked.** It lets the copy send email, take payments and run scheduled tasks again.
 - **Names typed in free text are kept** (order notes, comments). Say so when you report that the copy is scrambled.
+- Requests from the copy to outside hosts are blocked and logged (method and host only) on the Tools > Staging Scrambler screen. If a task needs an outside service, allow its host with `--allow-hosts`. Do not try to get around the block.
 - Emails sent on the copy are not delivered; they are logged on the Tools > Staging Scrambler screen. Do not try to get around the email block to test an email: read the log instead.
 - Guests are blocked by the login wall. To test as a guest, use the bypass link shown by `status`, not by switching the wall off.
 - If the copy is moved to another address, the guards stop until it is confirmed again with `run --confirm-url=...`.
@@ -87,10 +88,11 @@ wp nakedcat-staging-scrambler status --format=json
 | `--customer-notes=remove\|clean` | Checkout notes: replaced (default) or kept and cleaned |
 | `--gateways=<id>:<test\|hide\|on>,...` | Choice per payment gateway |
 | `--deactivate=default\|all\|none\|<folders>` | Which known plugins to deactivate |
+| `--allow-hosts=<hosts>` | Hosts that block-outbound keeps allowed, besides this copy, localhost and WordPress.org; `*.example.com` allows subdomains |
 | `--rotate-bypass` | New login wall bypass link |
 | `--resume` / `--stop` | Go on with, or stop, an unfinished scrambling job |
 
-Tool IDs: `scramble-users-orders`, `scramble-comments`, `block-email`, `payments`, `hold-scheduled-tasks`, `deactivate-plugins`, `discourage-search`, `login-wall`, `environment-type`.
+Tool IDs: `scramble-users-orders`, `scramble-comments`, `block-email`, `block-outbound`, `payments`, `hold-scheduled-tasks`, `deactivate-plugins`, `discourage-search`, `login-wall`, `environment-type`.
 
 ## Working on the plugin itself
 

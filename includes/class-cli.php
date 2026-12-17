@@ -66,6 +66,7 @@ class CLI {
 	 * - scramble-users-orders: fake names, emails, phones and street addresses for customer accounts and orders; notes cleaned, payment methods and sessions deleted. Staff kept. Cannot be undone.
 	 * - scramble-comments: fake author name, email, IP and website for comments and reviews; text kept. Staff kept. Cannot be undone.
 	 * - block-email: wp_mail() sends nothing and logs every message. Reversible.
+	 * - block-outbound: HTTP requests to hosts outside an allowlist are blocked and logged. Reversible.
 	 * - payments: online payment gateways in test mode or hidden; no Subscriptions renewals, no webhooks. Reversible.
 	 * - hold-scheduled-tasks: WP-Cron and Action Scheduler hold every task except WordPress maintenance. Reversible.
 	 * - deactivate-plugins: deactivates known plugins that reach the outside world. Reversible.
@@ -123,6 +124,11 @@ class CLI {
 	 * ---
 	 * default: default
 	 * ---
+	 *
+	 * [--allow-hosts=<hosts>]
+	 * : block-outbound: comma-separated hosts that stay allowed, besides this copy, localhost and
+	 * WordPress.org. A leading *. allows subdomains, as in *.example.com. An empty value clears the
+	 * saved hosts; without the argument they stay.
 	 *
 	 * [--rotate-bypass]
 	 * : login-wall: create a new bypass link; the current one stops working.

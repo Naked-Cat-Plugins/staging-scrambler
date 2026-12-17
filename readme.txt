@@ -34,6 +34,7 @@ After the scrambling, every table of the site, plugin tables included, is search
 = Stop the copy from reaching the outside world =
 
 * Email is blocked and logged.
+* HTTP requests to hosts outside an allowlist are blocked and logged with their method and host. The copy’s own address, localhost and WordPress.org stay allowed, and you can add more hosts.
 * Online payment gateways are put in test mode or hidden; bank transfer, cheque and cash on delivery stay available. WooCommerce Subscriptions renewals and webhooks are stopped.
 * Scheduled tasks are held, except WordPress maintenance.
 * Plugins that reach outside services (newsletters, invoicing, marketplaces, shipping) are deactivated.

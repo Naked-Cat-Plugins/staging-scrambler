@@ -10,7 +10,7 @@ test.describe( 'WP-CLI', () => {
 	test( 'dry run lists every default tool and changes nothing', () => {
 		const result = cli( [ 'run', '--dry-run' ] );
 		expect( result.code ).toBe( 0 );
-		for ( const id of [ 'block-email', 'payments', 'hold-scheduled-tasks', 'deactivate-plugins', 'discourage-search', 'login-wall', 'environment-type' ] ) {
+		for ( const id of [ 'block-email', 'block-outbound', 'payments', 'hold-scheduled-tasks', 'deactivate-plugins', 'discourage-search', 'login-wall', 'environment-type' ] ) {
 			expect( result.out ).toContain( `(${ id })` );
 		}
 		expect( result.out ).toContain( 'nss_fake_online): hidden' );
