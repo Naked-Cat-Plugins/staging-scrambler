@@ -248,10 +248,16 @@ class Deactivate_Plugins extends Tool {
 		$found   = self::found();
 		$lines   = array();
 		foreach ( $plugins as $plugin_file ) {
-			if ( isset( $found[ $plugin_file ] ) ) {
-				/* translators: 1: plugin name, 2: why */
-				$lines[] = sprintf( __( 'Deactivate %1$s: %2$s', 'nakedcat-staging-scrambler' ), $found[ $plugin_file ]['name'], $found[ $plugin_file ]['reason'] );
+			if ( ! isset( $found[ $plugin_file ] ) ) {
+				continue;
 			}
+			if ( ! empty( $found[ $plugin_file ]['network'] ) ) {
+				/* translators: 1: plugin name, 2: why */
+				$lines[] = sprintf( __( 'Deactivate %1$s for the whole network: on every site, including the sites that are not confirmed or where the guards do not act. %2$s', 'nakedcat-staging-scrambler' ), $found[ $plugin_file ]['name'], $found[ $plugin_file ]['reason'] );
+				continue;
+			}
+			/* translators: 1: plugin name, 2: why */
+			$lines[] = sprintf( __( 'Deactivate %1$s: %2$s', 'nakedcat-staging-scrambler' ), $found[ $plugin_file ]['name'], $found[ $plugin_file ]['reason'] );
 		}
 		if ( ! $lines ) {
 			$lines[] = __( 'None of the plugins on the list is active on this site.', 'nakedcat-staging-scrambler' );
@@ -306,9 +312,13 @@ class Deactivate_Plugins extends Tool {
 		Ledger::set( $this->id(), $record );
 		$this->save_enabled( array() );
 		$messages = array();
-		foreach ( $plugins as $plugin_file ) {
+		foreach ( $site as $plugin_file ) {
 			/* translators: %s: plugin name */
 			$messages[] = sprintf( __( 'Deactivated %s.', 'nakedcat-staging-scrambler' ), $found[ $plugin_file ]['name'] );
+		}
+		foreach ( $network as $plugin_file ) {
+			/* translators: %s: plugin name */
+			$messages[] = sprintf( __( 'Deactivated %s for the whole network, on every site.', 'nakedcat-staging-scrambler' ), $found[ $plugin_file ]['name'] );
 		}
 		return array(
 			'ok'       => true,

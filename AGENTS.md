@@ -80,7 +80,8 @@ wp nakedcat-staging-scrambler status --format=json
 The guards work on a multisite network; the scrambling does not (`scramble-users-orders` and `scramble-comments` report why in `status`). Everything is per site: pass `--url=<site>` to work on one site, as with any WP-CLI command.
 
 - Each site is confirmed at its own address and has its own production address. Check every site with `wp nakedcat-staging-scrambler status --network`.
-- `run --network` confirms every site where the plugin is active, using the main site's address in `--confirm-url`. Sites at another domain need their own run with `--url` and `--production-url`: the command says which.
+- `run --network` confirms every site where the plugin is active, using the main site's address in `--confirm-url`. Sites at another domain need their own run with `--url` and `--production-url`: the command says which. Run `run --network --dry-run` first and report its table of sites to the person: every site marked "confirmed and armed" is armed by the one typed address.
+- Only subdirectory networks are tested. On a subdomain network, with mapped domains or with WooCommerce on a network, tell the person, and check every site with `status --network` after the run.
 - `environment-type` and plugins active for the whole network are handled on the main site only. They affect every site.
 - `restore --network` restores every site; the same rule about asking first applies.
 

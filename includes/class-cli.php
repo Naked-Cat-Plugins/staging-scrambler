@@ -146,7 +146,8 @@ class CLI {
 	 * address. Every other site keeps its saved production address, or gets one worked out from the
 	 * main site's: the same path for a subdirectory site, the same subdomain for a subdomain site.
 	 * A site at another domain needs its own run with --url and --production-url. Sets
-	 * --skip-unavailable.
+	 * --skip-unavailable. Prints the sites it confirms and arms, and the production address of
+	 * each, before any site runs; the dry run prints the same list.
 	 *
 	 * [--skip-unavailable]
 	 * : Leave out the selected tools that cannot be used on this site, with a note, instead of
@@ -616,6 +617,9 @@ class CLI {
 	/**
 	 * Run on every site of the network.
 	 *
+	 * The plan (which sites are confirmed and armed, and at which production address) is printed
+	 * before any site runs, in the dry run and in the real run, so no site is armed unseen.
+	 *
 	 * @param array $assoc_args The arguments.
 	 */
 	protected function run_network( $assoc_args ) {
@@ -624,13 +628,14 @@ class CLI {
 			WP_CLI::error( __( '--resume and --stop do not work with --network.', 'nakedcat-staging-scrambler' ) );
 		}
 		$dry_run = ! empty( $assoc_args['dry-run'] );
+		$typed   = ! empty( $assoc_args['production-url'] );
 		switch_to_blog( get_main_site_id() );
 		$main_address    = Environment::current_address();
-		$main_production = ! empty( $assoc_args['production-url'] ) ? Environment::normalize_url( $assoc_args['production-url'] ) : Environment::production_address();
+		$main_production = $typed ? Environment::normalize_url( $assoc_args['production-url'] ) : Environment::production_address();
 		restore_current_blog();
 		if ( ! $dry_run ) {
-			$typed = Environment::normalize_url( isset( $assoc_args['confirm-url'] ) ? (string) $assoc_args['confirm-url'] : '' );
-			if ( '' === $typed || $typed !== $main_address ) {
+			$confirm_url = Environment::normalize_url( isset( $assoc_args['confirm-url'] ) ? (string) $assoc_args['confirm-url'] : '' );
+			if ( '' === $confirm_url || $confirm_url !== $main_address ) {
 				/* translators: %s: the main site's address */
 				WP_CLI::error( sprintf( __( 'Type the address of the network\'s main site, %s, to confirm.', 'nakedcat-staging-scrambler' ), $main_address ) );
 			}
@@ -638,10 +643,74 @@ class CLI {
 				WP_CLI::error( __( 'Enter the production address of the network\'s main site with --production-url.', 'nakedcat-staging-scrambler' ) );
 			}
 		}
+		if ( '' === $main_production ) {
+			WP_CLI::warning( __( 'The main site has no production address yet. The run needs --production-url, and the other sites\' production addresses are worked out from it.', 'nakedcat-staging-scrambler' ) );
+		}
+		$plan = $this->network_plan( $main_address, $main_production, $typed );
+		$this->print_network_plan( $plan, $dry_run );
 		$child = $assoc_args;
 		unset( $child['network'], $child['confirm-url'], $child['production-url'] );
 		$child['skip-unavailable'] = true;
+		$armed                     = array();
 		$failed                    = array();
+		foreach ( $plan as $row ) {
+			$site = $row['site'];
+			$this->site_heading( $site, $row['address'] );
+			if ( 'inactive' === $row['plan'] ) {
+				WP_CLI::log( '  ' . __( 'Skipped: Staging Scrambler is not active on this site.', 'nakedcat-staging-scrambler' ) );
+				continue;
+			}
+			$site_args = $child;
+			if ( ! $dry_run ) {
+				if ( 'no-production' === $row['plan'] ) {
+					WP_CLI::warning( __( 'No production address for this site, and none can be worked out from the main site\'s. Run this site on its own, with --url and --production-url.', 'nakedcat-staging-scrambler' ) );
+					$failed[] = $row['address'];
+					continue;
+				}
+				$site_args['confirm-url']    = $row['address'];
+				$site_args['production-url'] = $row['production'];
+			}
+			if ( ! $this->run_on_site( $site, 'run', $site_args ) ) {
+				$failed[] = $row['address'];
+				continue;
+			}
+			$armed[] = $row['address'];
+		}
+		WP_CLI::log( '' );
+		if ( $dry_run ) {
+			if ( $failed ) {
+				/* translators: %s: list of site addresses */
+				WP_CLI::error( sprintf( __( 'Some sites did not finish: %s. See above.', 'nakedcat-staging-scrambler' ), implode( ', ', $failed ) ) );
+			}
+			WP_CLI::success( __( 'Dry run done on every site.', 'nakedcat-staging-scrambler' ) );
+			return;
+		}
+		if ( $armed ) {
+			/* translators: %s: list of site addresses */
+			WP_CLI::log( sprintf( __( 'Confirmed and armed: %s', 'nakedcat-staging-scrambler' ), implode( ', ', $armed ) ) );
+		}
+		if ( $failed ) {
+			/* translators: %s: list of site addresses */
+			WP_CLI::error( sprintf( __( 'Some sites did not finish: %s. See above.', 'nakedcat-staging-scrambler' ), implode( ', ', $failed ) ) );
+		}
+		WP_CLI::success( __( 'Done. Guards act from the next request.', 'nakedcat-staging-scrambler' ) );
+	}
+
+	/**
+	 * What run --network does on each site of the network.
+	 *
+	 * A production address typed with --production-url replaces the saved ones it can be worked
+	 * out for. Without it, a site keeps its saved production address, or gets one worked out from
+	 * the main site's.
+	 *
+	 * @param string $main_address    The main site's address.
+	 * @param string $main_production The main site's production address.
+	 * @param bool   $typed           Whether --production-url was given.
+	 * @return array[] One row per site, the main site first: site, address, production, and plan
+	 *                 (arm, inactive or no-production).
+	 */
+	protected function network_plan( $main_address, $main_production, $typed ) {
+		$plan = array();
 		foreach ( $this->network_sites() as $site ) {
 			switch_to_blog( (int) $site->blog_id );
 			$address    = Environment::current_address();
@@ -649,35 +718,61 @@ class CLI {
 			$saved      = Environment::production_address();
 			$production = Environment::derive_production_address( $address, $main_address, $main_production );
 			restore_current_blog();
-			$this->site_heading( $site, $address );
+			if ( '' === $production || ( ! $typed && '' !== $saved ) ) {
+				$production = $saved;
+			}
+			$row_plan = 'arm';
 			if ( ! $active ) {
-				WP_CLI::log( '  ' . __( 'Skipped: Staging Scrambler is not active on this site.', 'nakedcat-staging-scrambler' ) );
-				continue;
+				$row_plan = 'inactive';
+			} elseif ( '' === $production ) {
+				$row_plan = 'no-production';
 			}
-			$site_args = $child;
-			if ( ! $dry_run ) {
-				// A production address typed now replaces the saved ones it can be worked out for.
-				if ( '' === $production || ( empty( $assoc_args['production-url'] ) && '' !== $saved ) ) {
-					$production = $saved;
-				}
-				if ( '' === $production ) {
-					WP_CLI::warning( __( 'No production address for this site, and none can be worked out from the main site\'s. Run this site on its own, with --url and --production-url.', 'nakedcat-staging-scrambler' ) );
-					$failed[] = $address;
-					continue;
-				}
-				$site_args['confirm-url']    = $address;
-				$site_args['production-url'] = $production;
-			}
-			if ( ! $this->run_on_site( $site, 'run', $site_args ) ) {
-				$failed[] = $address;
-			}
+			$plan[] = array(
+				'site'       => $site,
+				'address'    => $address,
+				'production' => $production,
+				'plan'       => $row_plan,
+			);
 		}
-		WP_CLI::log( '' );
-		if ( $failed ) {
-			/* translators: %s: list of site addresses */
-			WP_CLI::error( sprintf( __( 'Some sites did not finish: %s. See above.', 'nakedcat-staging-scrambler' ), implode( ', ', $failed ) ) );
+		return $plan;
+	}
+
+	/**
+	 * Print the plan of run --network: one line per site.
+	 *
+	 * @param array[] $plan    The plan, from network_plan().
+	 * @param bool    $dry_run Whether this is a dry run.
+	 */
+	protected function print_network_plan( $plan, $dry_run ) {
+		WP_CLI::log(
+			$dry_run
+				? __( 'With --confirm-url set to the main site\'s address, the run confirms and arms each site below at its own address:', 'nakedcat-staging-scrambler' )
+				: __( 'This run confirms and arms each site below at its own address:', 'nakedcat-staging-scrambler' )
+		);
+		$table = array();
+		foreach ( $plan as $row ) {
+			switch ( $row['plan'] ) {
+				case 'arm':
+					$label = __( 'confirmed and armed', 'nakedcat-staging-scrambler' );
+					break;
+				case 'inactive':
+					$label = __( 'left out: plugin not active', 'nakedcat-staging-scrambler' );
+					break;
+				case 'no-production':
+					$label = __( 'left out: no production address, run it with --url and --production-url', 'nakedcat-staging-scrambler' );
+					break;
+				default:
+					$label = $row['plan'];
+					break;
+			}
+			$table[] = array(
+				'site'       => (int) $row['site']->blog_id,
+				'address'    => $row['address'],
+				'production' => $row['production'],
+				'plan'       => $label,
+			);
 		}
-		WP_CLI::success( $dry_run ? __( 'Dry run done on every site.', 'nakedcat-staging-scrambler' ) : __( 'Done. Guards act from the next request.', 'nakedcat-staging-scrambler' ) );
+		WP_CLI\Utils\format_items( 'table', $table, array( 'site', 'address', 'production', 'plan' ) );
 	}
 
 	/**

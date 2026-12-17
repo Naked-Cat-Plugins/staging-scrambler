@@ -125,7 +125,9 @@ wp nakedcat-staging-scrambler status --network
 wp nakedcat-staging-scrambler restore --network
 ```
 
-With `--network`, each site is confirmed at its own address. A site without a saved production address gets one from the main site's: `staging.example.com/shop` becomes `example.com/shop`, and `shop.staging.example.com` becomes `shop.example.com`. A site at another domain needs its own run with `--url` and `--production-url`. Tools a site cannot use are left out there, with a note.
+Before any site runs, `run --network` prints a table of every site: its address, the production address it gets, and whether it is confirmed and armed or left out. The dry run prints the same table, so check it there first. With `--network`, each site is confirmed at its own address. A site without a saved production address gets one from the main site's: `staging.example.com/shop` becomes `example.com/shop`, and `shop.staging.example.com` becomes `shop.example.com`. A site at another domain needs its own run with `--url` and `--production-url`. Tools a site cannot use are left out there, with a note.
+
+**Tested on subdirectory networks only.** Subdomain networks, sites at mapped domains and WooCommerce on a network are not tested yet. On those, check every site with `status --network` after the run, and do not rely on the guards before you have checked them.
 
 ## The final report
 

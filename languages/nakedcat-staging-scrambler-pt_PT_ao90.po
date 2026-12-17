@@ -765,3 +765,30 @@ msgid "on, %d request blocked"
 msgid_plural "on, %d requests blocked"
 msgstr[0] "ativo, %d pedido bloqueado"
 msgstr[1] "ativo, %d pedidos bloqueados"
+
+msgid "The main site has no production address yet. The run needs --production-url, and the other sites' production addresses are worked out from it."
+msgstr "O site principal ainda não tem endereço de produção. A execução precisa de --production-url, e os endereços de produção dos outros sites são deduzidos a partir dele."
+
+msgid "Confirmed and armed: %s"
+msgstr "Confirmados e com as proteções ativas: %s"
+
+msgid "With --confirm-url set to the main site's address, the run confirms and arms each site below at its own address:"
+msgstr "Com o endereço do site principal em --confirm-url, a execução confirma cada site abaixo no seu próprio endereço e ativa as suas proteções:"
+
+msgid "This run confirms and arms each site below at its own address:"
+msgstr "Esta execução confirma cada site abaixo no seu próprio endereço e ativa as suas proteções:"
+
+msgid "confirmed and armed"
+msgstr "confirmado, proteções ativas"
+
+msgid "left out: plugin not active"
+msgstr "excluído: plugin inativo"
+
+msgid "left out: no production address, run it with --url and --production-url"
+msgstr "excluído: sem endereço de produção, execute-o com --url e --production-url"
+
+msgid "Deactivate %1$s for the whole network: on every site, including the sites that are not confirmed or where the guards do not act. %2$s"
+msgstr "Desativar %1$s para toda a rede: em todos os sites, incluindo os que não estão confirmados ou onde as proteções não atuam. %2$s"
+
+msgid "Deactivated %s for the whole network, on every site."
+msgstr "%s desativado para toda a rede, em todos os sites."

@@ -70,7 +70,7 @@ No. Make a backup of the copy before running it. The other tools are undone with
 
 = Does it work on multisite? =
 
-The guards do, the scrambling does not. Each site is confirmed at its own address and has its own production address and guards. Environment type and plugins active for the whole network are handled from the main site. With WP-CLI, `--network` runs, shows or restores every site at once.
+The guards do, the scrambling does not. Each site is confirmed at its own address and has its own production address and guards. Environment type and plugins active for the whole network are handled from the main site. With WP-CLI, `--network` runs, shows or restores every site at once, and lists the sites it confirms before it runs. Only subdirectory networks are tested: subdomain networks, mapped domains and WooCommerce on a network are not tested yet.
 
 = Are staff accounts scrambled? =
 
