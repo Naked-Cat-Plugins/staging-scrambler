@@ -1,0 +1,54 @@
+name: Build release zip when pushing tag
+
+on:
+  push:
+    tags:
+    - '*'
+
+permissions:
+  contents: write  # needed to create releases and upload assets
+
+env:
+  SLUG: nakedcat-staging-scrambler
+
+jobs:
+  build:
+    name: Build release zip
+    runs-on: ubuntu-latest
+    steps:
+
+    # Checkout the code from the repository
+    - name: ⬇️ Checkout
+      uses: actions/checkout@v7
+
+    # Build the .pot file, e.g. languages/${{ env.SLUG }}.pot - runs before zipping so the regenerated file ships in the release ZIP too
+    - name: 🌍 Generate Pot File
+      uses: webdados/shared-actions/generate-pot-file@main
+      with:
+        pot-file: languages/${{ env.SLUG }}.pot
+
+    # Create the zip file excluding files and directories listed in .distignore
+    - name: 📦 Zip Release
+      uses: webdados/shared-actions/create-release-zip@main
+
+    # Create release and upload the zip file as an asset using https://github.com/marketplace/actions/gh-release
+    # Tags with a hyphen (e.g. 0.2-beta.1, 0.2-rc.1) are treated as pre-releases and marked as such
+    - name: 🚀 Publish Release
+      uses: softprops/action-gh-release@v3
+      with:
+        tag_name:   ${{ github.ref_name }}
+        name:       ${{ github.ref_name }}
+        draft:      false
+        prerelease: ${{ contains(github.ref_name, '-') }}
+        files:      ${{ env.SLUG }}.zip
+
+    # Update GlotPress originals (pot file) with the latest source strings - after the release, so a failure here never stops it
+    - name: 🌐 Update GlotPress Originals
+      if: ${{ !contains(github.ref_name, '-') }}
+      uses: webdados/shared-actions/update-glotpress-originals@main
+      with:
+        pot-file:               languages/${{ env.SLUG }}.pot
+        glotpress-url:          https://translations.nakedcatplugins.com
+        glotpress-project-path: ${{ env.SLUG }}
+        wordpress-user:         ${{ secrets.NAKEDCAT_GLOTPRESS_USER }}
+        wordpress-password:     ${{ secrets.NAKEDCAT_GLOTPRESS_PASSWORD }}

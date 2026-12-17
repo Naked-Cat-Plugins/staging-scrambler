@@ -1,0 +1,31 @@
+name: Generate pot file - TESTING
+
+# Builds the .pot file and keeps it as a workflow artifact, to check it before a release.
+# It does not touch GlotPress: the originals are only updated when a release tag is pushed.
+
+on:
+  workflow_dispatch:
+
+env:
+  SLUG: nakedcat-staging-scrambler
+
+jobs:
+  generate:
+    name: Generate pot file
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: ⬇️ Checkout
+      uses: actions/checkout@v7
+
+    # Build the .pot file, e.g. languages/${{ env.SLUG }}.pot
+    - name: 🌍 Generate Pot File
+      uses: webdados/shared-actions/generate-pot-file@main
+      with:
+        pot-file: languages/${{ env.SLUG }}.pot
+
+    - name: 📤 Upload pot file as artifact
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ env.SLUG }}-pot
+        path: languages/${{ env.SLUG }}.pot
