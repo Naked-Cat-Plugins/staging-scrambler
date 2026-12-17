@@ -2,7 +2,7 @@
 
 Makes a staging copy of a WordPress or WooCommerce site safe to work on. Run it before anyone works on the copy, especially before you let an AI assistant in: customers' personal data is replaced with values that are obviously fake, and the copy can no longer email customers, take real payments or send data to other services.
 
-Install it **on the staging copy only**, never on the production website.
+Install it **on the staging copy only**, never on the production website: download `nakedcat-staging-scrambler.zip` from the [latest release](https://github.com/Naked-Cat-Plugins/staging-scrambler/releases/latest) and upload it in **Plugins > Add New > Upload Plugin**.
 
 ## What it does
 
