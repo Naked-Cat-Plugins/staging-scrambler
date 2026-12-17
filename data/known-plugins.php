@@ -7,15 +7,21 @@
  * is a single file):
  *
  * - name:     the plugin's name.
- * - category: email, newsletter, marketing, invoicing, sync, shipping, payments or backup.
+ * - category: email, newsletter, marketing, invoicing, sync, shipping, payments, backup or data.
  * - reason:   what it would do from a staging copy, one sentence.
  * - default:  whether it is selected by default.
+ * - deactivate: optional, false for a plugin that stays active and is on the list only for the
+ *             personal data it keeps (category "data"): it is not offered to Deactivate known
+ *             plugins.
  * - tables:   optional, the plugin's own tables that hold personal data, scrambled by the
  *             scramble-users-orders tool whether the plugin is active or not. Keyed by the table
  *             name without the database prefix: "id" is its integer primary key, "user" the column
  *             with the WordPress user ID (optional, so staff rows are kept), and "columns" maps each
  *             column to a kind: email, first_name, last_name, full_name, company, street,
  *             address_2, phone or remove (emptied).
+ * - user_meta: optional, the user meta keys of the plugin that hold personal data (a copy of the
+ *             name, login or email). They are deleted from every scrambled account, whether the
+ *             plugin is active or not.
  *
  * Email sent through wp_mail() is already stopped by the block-email tool: a plugin belongs here
  * when it sends through its own service, or does something else a copy must not do (issue
@@ -231,6 +237,15 @@ return array(
 		'category' => 'invoicing',
 		'reason'   => 'Issues real invoices in the KeyInvoice account for test orders.',
 		'default'  => true,
+	),
+	// Plugins that stay active and keep customer data of their own.
+	'shop-as-client-pro'                  => array(
+		'name'       => 'Shop as Customer Pro',
+		'category'   => 'data',
+		'reason'     => 'Keeps a search index of each customer\'s name, login and email in user meta. The index is deleted, and the plugin builds it again from the scrambled values with wp shop-as-client-pro rebuild-users-index.',
+		'default'    => false,
+		'deactivate' => false,
+		'user_meta'  => array( 'shop_as_client_index', 'shop_as_client_index_last_update' ),
 	),
 	// Shipping.
 	'woo-dpd-portugal'                    => array(

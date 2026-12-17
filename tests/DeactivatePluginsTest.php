@@ -8,6 +8,7 @@
 
 use NakedCatPlugins\Staging_Scrambler\Ledger;
 use NakedCatPlugins\Staging_Scrambler\Tools\Deactivate_Plugins;
+use NakedCatPlugins\Staging_Scrambler\Tools\Scramble_Users_Orders;
 
 /**
  * Deactivate plugins tests.
@@ -62,6 +63,25 @@ class DeactivatePluginsTest extends Staging_Scrambler_TestCase {
 		$found = Deactivate_Plugins::found();
 		$this->assertSame( array( self::FILE ), array_keys( $found ) );
 		$this->assertSame( self::FOLDER, $found[ self::FILE ]['folder'] );
+	}
+
+	/**
+	 * A plugin that is on the list only for its data is never offered for deactivation.
+	 */
+	public function test_data_only_entry_is_not_deactivated() {
+		$this->add_test_filter(
+			'nakedcat_staging_scrambler_known_plugins',
+			function ( $known ) {
+				$known[ self::FOLDER ]['deactivate'] = false;
+				$known[ self::FOLDER ]['user_meta']  = array( 'nss_dummy_index' );
+				return $known;
+			},
+			20
+		);
+		$this->assertSame( array(), Deactivate_Plugins::found(), 'Not found, so not deactivated' );
+		$this->assertArrayNotHasKey( self::FOLDER, Deactivate_Plugins::deactivatable() );
+		$this->assertArrayHasKey( self::FOLDER, Deactivate_Plugins::known_plugins(), 'Still on the list' );
+		$this->assertSame( array( 'nss_dummy_index' ), Scramble_Users_Orders::plugin_user_meta() );
 	}
 
 	/**

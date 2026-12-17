@@ -58,6 +58,21 @@ class Deactivate_Plugins extends Tool {
 	}
 
 	/**
+	 * The known plugins that are deactivated: every entry except those with "deactivate" set to
+	 * false, which are on the list only for the personal data they keep.
+	 *
+	 * @return array Folder => entry.
+	 */
+	public static function deactivatable() {
+		return array_filter(
+			self::known_plugins(),
+			function ( $entry ) {
+				return ! isset( $entry['deactivate'] ) || false !== $entry['deactivate'];
+			}
+		);
+	}
+
+	/**
 	 * The folder of a plugin file, or the file itself for a single-file plugin.
 	 *
 	 * @param string $plugin_file Plugin file, relative to the plugins folder.
@@ -77,7 +92,7 @@ class Deactivate_Plugins extends Tool {
 	 * @return array Plugin file => entry, with "folder" added.
 	 */
 	public static function found() {
-		$known = self::known_plugins();
+		$known = self::deactivatable();
 		$found = array();
 		foreach ( (array) get_option( 'active_plugins', array() ) as $plugin_file ) {
 			$folder = self::folder( $plugin_file );
@@ -102,7 +117,7 @@ class Deactivate_Plugins extends Tool {
 		if ( ! is_multisite() ) {
 			return array();
 		}
-		$known = self::known_plugins();
+		$known = self::deactivatable();
 		$found = array();
 		foreach ( array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) as $plugin_file ) {
 			$folder = self::folder( $plugin_file );
@@ -194,7 +209,7 @@ class Deactivate_Plugins extends Tool {
 	 */
 	public function render_options() {
 		$found = self::found();
-		$known = self::known_plugins();
+		$known = self::deactivatable();
 		$note  = self::network_note();
 		if ( '' !== $note ) {
 			echo '<p>' . esc_html( $note ) . '</p>';

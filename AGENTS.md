@@ -60,7 +60,7 @@ Read the final report:
 wp nakedcat-staging-scrambler status --format=json
 ```
 
-- `report` lists the tables and columns where original emails are still found. Each one is personal data the plugin did not know about, usually a plugin's own table. Tell the person, and do not read or copy those rows into your context. A plugin table can be added to its entry in `data/known-plugins.php` (`tables`), so the next run scrambles it.
+- `report` lists the tables and columns where original emails are still found. Each one is personal data the plugin did not know about, usually a plugin's own table. Tell the person, and do not read or copy those rows into your context. A plugin table can be added to its entry in `data/known-plugins.php` (`tables`), and a user meta key that holds a copy of a name, login or email in `user_meta`, so the next run scrambles or deletes it. An entry for a plugin that must stay active has `deactivate` set to false. After changing the list, run `php bin/known-plugins-table.php --write` to update the table in the README.
 - It also lists the order meta keys nothing changed. Some may hold personal data (a tax number, a second phone). Tell the person; they can be scrambled through the `nakedcat_staging_scrambler_order_meta` filter in a small must-use plugin on the copy, followed by another run.
 
 ## Rules
