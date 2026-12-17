@@ -3,7 +3,7 @@
  * Plugin Name:          Staging Scrambler
  * Plugin URI:           https://github.com/Naked-Cat-Plugins/staging-scrambler
  * Description:          Makes a staging copy safe to work on, by people or AI assistants: customers' personal data is replaced with obviously fake values, and the copy can no longer email customers, take real payments or send data to other services.
- * Version:              0.1
+ * Version:              0.2
  * Author:               Naked Cat Plugins (by Webdados)
  * Author URI:           https://nakedcatplugins.com
  * Text Domain:          nakedcat-staging-scrambler
