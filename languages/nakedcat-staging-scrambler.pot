@@ -2,20 +2,20 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Staging Scrambler 0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/nakedcat-staging-scrambler\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T13:57:42+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-17T16:48:14+00:00\n"
+"Project-Id-Version: Staging Scrambler 0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/staging-scrambler\n"
 "X-Domain: nakedcat-staging-scrambler\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: nakedcat-staging-scrambler.php
+#: nakedcat-staging-scrambler.php:3
 #: includes/class-admin.php:72
 #: includes/class-admin.php:73
 #: includes/views/page.php:41
@@ -23,22 +23,22 @@ msgid "Staging Scrambler"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: nakedcat-staging-scrambler.php
+#: nakedcat-staging-scrambler.php:4
 msgid "https://github.com/Naked-Cat-Plugins/staging-scrambler"
 msgstr ""
 
 #. Description of the plugin
-#: nakedcat-staging-scrambler.php
+#: nakedcat-staging-scrambler.php:5
 msgid "Makes a staging copy safe to work on, by people or AI assistants: customers' personal data is replaced with obviously fake values, and the copy can no longer email customers, take real payments or send data to other services."
 msgstr ""
 
 #. Author of the plugin
-#: nakedcat-staging-scrambler.php
+#: nakedcat-staging-scrambler.php:7
 msgid "Naked Cat Plugins (by Webdados)"
 msgstr ""
 
 #. Author URI of the plugin
-#: nakedcat-staging-scrambler.php
+#: nakedcat-staging-scrambler.php:8
 msgid "https://nakedcatplugins.com"
 msgstr ""
 
@@ -76,7 +76,7 @@ msgid "Tick the box to confirm stopping the job."
 msgstr ""
 
 #: includes/class-admin.php:167
-#: includes/class-cli.php:181
+#: includes/class-cli.php:185
 msgid "Job stopped. What was scrambled stays scrambled."
 msgstr ""
 
@@ -88,234 +88,242 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: includes/class-cli.php:177
-#: includes/class-cli.php:186
+#: includes/class-cli.php:181
+#: includes/class-cli.php:190
 msgid "There is no unfinished scrambling job."
 msgstr ""
 
-#: includes/class-cli.php:190
+#: includes/class-cli.php:194
 msgid "This copy is not confirmed here. Run again with --confirm-url, or stop the job."
 msgstr ""
 
-#: includes/class-cli.php:204
+#: includes/class-cli.php:208
 msgid "No selected tool can be used on this site: nothing to run."
 msgstr ""
 
 #. translators: %s: tool ID
-#: includes/class-cli.php:213
-#: includes/class-cli.php:442
+#: includes/class-cli.php:217
+#: includes/class-cli.php:446
 #: includes/class-runner.php:78
 #, php-format
 msgid "Unknown tool \"%s\"."
 msgstr ""
 
-#: includes/class-cli.php:235
+#: includes/class-cli.php:239
 msgid "The tools will refuse to run."
 msgstr ""
 
-#: includes/class-cli.php:255
+#: includes/class-cli.php:259
 msgid "This copy's address looks like a live website's address (a domain with no subdomain)."
 msgstr ""
 
-#: includes/class-cli.php:259
+#: includes/class-cli.php:263
 msgid "Some tools did not finish: see above."
 msgstr ""
 
-#: includes/class-cli.php:266
-#: includes/class-cli.php:298
-#: includes/class-cli.php:696
+#: includes/class-cli.php:270
+#: includes/class-cli.php:302
+#: includes/class-cli.php:704
 msgid "Done. Guards act from the next request."
 msgstr ""
 
-#: includes/class-cli.php:283
+#: includes/class-cli.php:287
 msgid "Scrambling:"
 msgstr ""
 
-#: includes/class-cli.php:287
+#: includes/class-cli.php:291
 msgid "Run again with --resume to go on from where it stopped."
 msgstr ""
 
-#: includes/class-cli.php:291
+#: includes/class-cli.php:295
 msgid "The job did not finish (another batch may be running). Check with the status command, or run again with --resume."
 msgstr ""
 
 #. translators: %s: job status
-#: includes/class-cli.php:375
+#: includes/class-cli.php:379
 #, php-format
 msgid "Scrambling job: %s"
 msgstr ""
 
 #. translators: %s: date
-#: includes/class-cli.php:383
+#: includes/class-cli.php:387
 #, php-format
 msgid "Last scrambling report, %s:"
 msgstr ""
 
 #. translators: 1: run or restore, 2: date, 3: source, 4: user
-#: includes/class-cli.php:393
+#: includes/class-cli.php:397
 #, php-format
 msgid "Last: %1$s on %2$s from %3$s by %4$s"
 msgstr ""
 
 #. translators: %s: tool ID
-#: includes/class-cli.php:447
+#: includes/class-cli.php:451
 #, php-format
 msgid "\"%s\" cannot be undone."
 msgstr ""
 
-#: includes/class-cli.php:452
+#: includes/class-cli.php:456
 msgid "Restore the copy? Email, payments, scheduled tasks and the deactivated plugins will act on the outside world again."
 msgstr ""
 
-#: includes/class-cli.php:455
+#: includes/class-cli.php:459
 msgid "Some tools were not restored: see above."
 msgstr ""
 
-#: includes/class-cli.php:458
-#: includes/class-cli.php:882
+#: includes/class-cli.php:462
+#: includes/class-cli.php:908
 msgid "Restored."
 msgstr ""
 
-#: includes/class-cli.php:509
+#: includes/class-cli.php:513
 msgid "None of the known plugins is active."
 msgstr ""
 
 #. translators: 1: tool name, 2: reason
-#: includes/class-cli.php:531
+#: includes/class-cli.php:535
 #, php-format
 msgid "Skipped %1$s: %2$s"
 msgstr ""
 
-#: includes/class-cli.php:541
+#: includes/class-cli.php:545
 msgid "--network only works on a multisite network."
 msgstr ""
 
 #. translators: 1: site ID, 2: site address
-#: includes/class-cli.php:614
+#: includes/class-cli.php:618
 #, php-format
 msgid "Site %1$d: %2$s"
 msgstr ""
 
-#: includes/class-cli.php:628
+#: includes/class-cli.php:633
 msgid "--resume and --stop do not work with --network."
 msgstr ""
 
 #. translators: %s: the main site's address
-#: includes/class-cli.php:640
+#: includes/class-cli.php:645
 #, php-format
 msgid "Type the address of the network's main site, %s, to confirm."
 msgstr ""
 
-#: includes/class-cli.php:643
+#: includes/class-cli.php:648
 msgid "Enter the production address of the network's main site with --production-url."
 msgstr ""
 
-#: includes/class-cli.php:647
-msgid "The main site has no production address yet. The run needs --production-url, and the other sites' production addresses are worked out from it."
+#: includes/class-cli.php:652
+msgid "The main site has no production address yet. Run the dry run again with --production-url to see which sites the run arms: the other sites' production addresses are worked out from it."
 msgstr ""
 
-#: includes/class-cli.php:660
+#: includes/class-cli.php:657
+msgid "Confirm and arm these sites?"
+msgstr ""
+
+#: includes/class-cli.php:668
 msgid "Skipped: Staging Scrambler is not active on this site."
 msgstr ""
 
-#: includes/class-cli.php:666
+#: includes/class-cli.php:674
 msgid "No production address for this site, and none can be worked out from the main site's. Run this site on its own, with --url and --production-url."
 msgstr ""
 
 #. translators: %s: list of site addresses
-#: includes/class-cli.php:683
-#: includes/class-cli.php:694
+#: includes/class-cli.php:691
+#: includes/class-cli.php:702
 #, php-format
 msgid "Some sites did not finish: %s. See above."
 msgstr ""
 
-#: includes/class-cli.php:685
+#: includes/class-cli.php:693
 msgid "Dry run done on every site."
 msgstr ""
 
 #. translators: %s: list of site addresses
-#: includes/class-cli.php:690
+#: includes/class-cli.php:698
 #, php-format
 msgid "Confirmed and armed: %s"
 msgstr ""
 
-#: includes/class-cli.php:749
+#: includes/class-cli.php:760
 msgid "With --confirm-url set to the main site's address, the run confirms and arms each site below at its own address:"
 msgstr ""
 
-#: includes/class-cli.php:750
+#: includes/class-cli.php:761
 msgid "This run confirms and arms each site below at its own address:"
 msgstr ""
 
-#: includes/class-cli.php:756
+#: includes/class-cli.php:767
 msgid "confirmed and armed"
 msgstr ""
 
-#: includes/class-cli.php:759
+#: includes/class-cli.php:770
 msgid "left out: plugin not active"
 msgstr ""
 
-#: includes/class-cli.php:762
+#: includes/class-cli.php:773
 msgid "left out: no production address, run it with --url and --production-url"
 msgstr ""
 
-#: includes/class-cli.php:813
+#: includes/class-cli.php:776
+msgid "no production address yet: add --production-url"
+msgstr ""
+
+#: includes/class-cli.php:807
 msgid "plugin not active"
 msgstr ""
 
-#: includes/class-cli.php:817
+#: includes/class-cli.php:811
 msgid "acting"
 msgstr ""
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:813
 msgid "NOT acting"
 msgstr ""
 
-#: includes/class-cli.php:821
+#: includes/class-cli.php:815
 msgid "NOT acting, not confirmed"
 msgstr ""
 
-#: includes/class-cli.php:841
+#: includes/class-cli.php:867
 msgid "Restore every site of the network? Email, payments, scheduled tasks and the deactivated plugins will act on the outside world again."
 msgstr ""
 
-#: includes/class-cli.php:865
+#: includes/class-cli.php:891
 msgid "Staging Scrambler is not active on this site: activate it, then restore this site with --url."
 msgstr ""
 
-#: includes/class-cli.php:874
+#: includes/class-cli.php:900
 #: includes/views/page.php:93
 msgid "Nothing to restore."
 msgstr ""
 
 #. translators: %s: list of site addresses
-#: includes/class-cli.php:880
+#: includes/class-cli.php:906
 #, php-format
 msgid "Some sites were not restored: %s. See above."
 msgstr ""
 
-#: includes/class-cli.php:917
+#: includes/class-cli.php:943
 msgid "This copy:"
 msgstr ""
 
-#: includes/class-cli.php:918
+#: includes/class-cli.php:944
 msgid "Production:"
 msgstr ""
 
-#: includes/class-cli.php:918
+#: includes/class-cli.php:944
 #: includes/views/page.php:170
 msgid "not set"
 msgstr ""
 
-#: includes/class-cli.php:920
+#: includes/class-cli.php:946
 msgid "Guards: acting on this copy."
 msgstr ""
 
-#: includes/class-cli.php:922
+#: includes/class-cli.php:948
 msgid "Guards: NOT acting, this copy was confirmed at another address or folder. Run again to confirm it here."
 msgstr ""
 
-#: includes/class-cli.php:924
+#: includes/class-cli.php:950
 msgid "Guards: NOT acting, this copy was not confirmed yet."
 msgstr ""
 
@@ -557,91 +565,91 @@ msgid "Deactivates plugins that reach the outside world on their own: newsletter
 msgstr ""
 
 #. translators: %s: list of plugin names
-#: includes/tools/class-deactivate-plugins.php:137
+#: includes/tools/class-deactivate-plugins.php:152
 #, php-format
 msgid "Active for the whole network, deactivated from the main site only: %s"
 msgstr ""
 
 #. translators: %s: plugin folder
-#: includes/tools/class-deactivate-plugins.php:175
+#: includes/tools/class-deactivate-plugins.php:190
 #, php-format
 msgid "\"%s\" is not an active known plugin. Run the known-plugins command to see them."
 msgstr ""
 
 #. translators: %s: number of plugins on the list
-#: includes/tools/class-deactivate-plugins.php:204
+#: includes/tools/class-deactivate-plugins.php:219
 #, php-format
 msgid "The %s plugin on the list is not active on this site, so there is nothing to deactivate."
 msgid_plural "None of the %s plugins on the list is active on this site, so there is nothing to deactivate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/tools/class-deactivate-plugins.php:208
+#: includes/tools/class-deactivate-plugins.php:223
 msgid "Found on this site:"
 msgstr ""
 
-#: includes/tools/class-deactivate-plugins.php:221
+#: includes/tools/class-deactivate-plugins.php:236
 msgid "(whole network)"
 msgstr ""
 
-#: includes/tools/class-deactivate-plugins.php:234
+#: includes/tools/class-deactivate-plugins.php:249
 msgid "The plugins on the list"
 msgstr ""
 
 #. translators: 1: plugin name, 2: why
-#: includes/tools/class-deactivate-plugins.php:256
+#: includes/tools/class-deactivate-plugins.php:271
 #, php-format
 msgid "Deactivate %1$s for the whole network: on every site, including the sites that are not confirmed or where the guards do not act. %2$s"
 msgstr ""
 
 #. translators: 1: plugin name, 2: why
-#: includes/tools/class-deactivate-plugins.php:260
+#: includes/tools/class-deactivate-plugins.php:275
 #, php-format
 msgid "Deactivate %1$s: %2$s"
 msgstr ""
 
-#: includes/tools/class-deactivate-plugins.php:263
+#: includes/tools/class-deactivate-plugins.php:278
 msgid "None of the plugins on the list is active on this site."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/tools/class-deactivate-plugins.php:317
+#: includes/tools/class-deactivate-plugins.php:332
 #, php-format
 msgid "Deactivated %s."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/tools/class-deactivate-plugins.php:321
+#: includes/tools/class-deactivate-plugins.php:336
 #, php-format
 msgid "Deactivated %s for the whole network, on every site."
 msgstr ""
 
 #. translators: %s: plugin file
-#: includes/tools/class-deactivate-plugins.php:354
+#: includes/tools/class-deactivate-plugins.php:369
 #, php-format
 msgid "%s is no longer installed: not activated."
 msgstr ""
 
 #. translators: 1: plugin file, 2: error
-#: includes/tools/class-deactivate-plugins.php:361
+#: includes/tools/class-deactivate-plugins.php:376
 #, php-format
 msgid "%1$s could not be activated: %2$s"
 msgstr ""
 
 #. translators: %s: plugin file
-#: includes/tools/class-deactivate-plugins.php:364
+#: includes/tools/class-deactivate-plugins.php:379
 #, php-format
 msgid "Activated %s."
 msgstr ""
 
 #. translators: %s: plugin file
-#: includes/tools/class-deactivate-plugins.php:389
+#: includes/tools/class-deactivate-plugins.php:404
 #, php-format
 msgid "%s (whole network)"
 msgstr ""
 
 #. translators: %s: list of plugins
-#: includes/tools/class-deactivate-plugins.php:399
+#: includes/tools/class-deactivate-plugins.php:414
 #, php-format
 msgid "on, deactivated: %s"
 msgstr ""
