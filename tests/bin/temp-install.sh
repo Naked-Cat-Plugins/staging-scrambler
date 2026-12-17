@@ -29,6 +29,10 @@ DB_PASS="${NSS_DB_PASS:-root}"
 DB_NAME="${NSS_DB_NAME:-nss_temp_install}"
 DIR="${NSS_DIR:-${TMPDIR:-/tmp}/nss-temp-install}"
 DIR="${DIR%/}"
+# Resolve symlinks (on macOS, /var is /private/var): WP-CLI keeps the path it is given and the web server
+# resolves it, so the plugin would see two folders and never find the copy confirmed on a web request.
+mkdir -p "$(dirname "$DIR")"
+DIR="$(cd "$(dirname "$DIR")" && pwd -P)/$(basename "$DIR")"
 PORT="${NSS_PORT:-8891}"
 URL="http://127.0.0.1:$PORT"
 PIDFILE="$DIR.server.pid"
