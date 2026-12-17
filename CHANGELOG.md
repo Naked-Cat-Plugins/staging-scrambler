@@ -1,6 +1,7 @@
 # Changelog
 
 #### TBA
+* [NEW] Deactivate known plugins now covers the Gravity Forms Webhooks, Zapier, Mailchimp and Google Analytics add-ons, which send form entries to outside services
 * [NEW] Portuguese (Portugal) translation, in both the pre-1990 and the 1990 Orthographic Agreement spelling
 
 #### 0.1 - 2026-12-08
