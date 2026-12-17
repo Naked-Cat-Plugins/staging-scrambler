@@ -82,7 +82,7 @@ The guards work on a multisite network; the scrambling does not (`scramble-users
 - Each site is confirmed at its own address and has its own production address. Check every site with `wp nakedcat-staging-scrambler status --network`.
 - `run --network` confirms every site where the plugin is active, using the main site's address in `--confirm-url`. Sites at another domain need their own run with `--url` and `--production-url`: the command says which. Run `run --network --dry-run --production-url=<production address>` first and report its table of sites to the person: every site marked "confirmed and armed" is armed by the one typed address. Without `--production-url`, a copy with no saved production address shows every site as needing one.
 - The real `run --network` asks before it arms the first site. Pass `--yes` only after the person agreed to the table of sites.
-- The `--network` commands are tested on subdirectory networks only; the PHPUnit tests also pass on a subdomain network. On a subdomain network, with mapped domains or with WooCommerce on a network, tell the person, and check every site with `status --network` after the run.
+- The `--network` commands are tested on subdirectory and subdomain networks. With mapped domains or with WooCommerce on a network, tell the person, and check every site with `status --network` after the run.
 - `environment-type` and plugins active for the whole network are handled on the main site only. They affect every site.
 - `restore --network` restores every site; the same rule about asking first applies.
 
