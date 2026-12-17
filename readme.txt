@@ -4,7 +4,7 @@ Tags: staging, privacy, gdpr, anonymize, woocommerce
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2
+Stable tag: 0.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -77,6 +77,10 @@ The guards do, the scrambling does not. Each site is confirmed at its own addres
 No. Accounts that can edit posts or manage WooCommerce are kept, with their orders and comments, and the dry run lists them.
 
 == Changelog ==
+
+= 0.3 - 2026-12-17 =
+* [TWEAK] The Portuguese (Portugal) translation now includes the multisite network and outside request texts, and uses the same wording as the rest of the plugin
+* [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.4.0-beta.1
 
 = 0.2 - 2026-12-17 =
 * [NEW] Block outside requests: the copy sends no HTTP request to a host outside an allowlist (its own address, localhost and WordPress.org, plus hosts added in the options, with `--allow-hosts` or with a filter), and logs the last 100 blocked requests with their method and host

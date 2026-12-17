@@ -1,5 +1,9 @@
 # Changelog
 
+#### 0.3 - 2026-12-17
+* [TWEAK] The Portuguese (Portugal) translation now includes the multisite network and outside request texts, and uses the same wording as the rest of the plugin
+* [DEV] Tested up to WordPress 7.2-RC3-65782 and WooCommerce 11.4.0-beta.1
+
 #### 0.2 - 2026-12-17
 * [NEW] Block outside requests: the copy sends no HTTP request to a host outside an allowlist (its own address, localhost and WordPress.org, plus hosts added in the options, with `--allow-hosts` or with a filter), and logs the last 100 blocked requests with their method and host
 * [NEW] Deactivate known plugins now covers the Gravity Forms Webhooks, Zapier, Mailchimp and Google Analytics add-ons, which send form entries to outside services
