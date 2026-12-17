@@ -302,6 +302,24 @@ class Scramble_Users_Orders extends Scramble_Tool {
 	}
 
 	/**
+	 * The user meta keys of known plugins that hold personal data, deleted from every scrambled
+	 * account whether the plugin is active or not.
+	 *
+	 * @return string[]
+	 */
+	public static function plugin_user_meta() {
+		$keys = array();
+		foreach ( Deactivate_Plugins::known_plugins() as $entry ) {
+			foreach ( isset( $entry['user_meta'] ) ? (array) $entry['user_meta'] : array() as $key ) {
+				if ( is_string( $key ) && preg_match( '/^[A-Za-z0-9_\-]+$/', $key ) ) {
+					$keys[] = $key;
+				}
+			}
+		}
+		return array_values( array_unique( $keys ) );
+	}
+
+	/**
 	 * Run one batch.
 	 *
 	 * @param string  $step    The step.
@@ -509,6 +527,15 @@ class Scramble_Users_Orders extends Scramble_Tool {
 				'meta_key' => 'session_tokens',
 			)
 		);
+		foreach ( self::plugin_user_meta() as $key ) {
+			$wpdb->delete(
+				$wpdb->usermeta,
+				array(
+					'user_id'  => $user->ID,
+					'meta_key' => $key,
+				)
+			);
+		}
 		$tokens = $wpdb->prefix . 'woocommerce_payment_tokens';
 		if ( $this->has_woocommerce() && $this->table_exists( $tokens ) ) {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared

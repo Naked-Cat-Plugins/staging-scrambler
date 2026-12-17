@@ -12,6 +12,7 @@ use NakedCatPlugins\Staging_Scrambler\Hasher;
 use NakedCatPlugins\Staging_Scrambler\Job;
 use NakedCatPlugins\Staging_Scrambler\Originals;
 use NakedCatPlugins\Staging_Scrambler\Runner;
+use NakedCatPlugins\Staging_Scrambler\Tools\Scramble_Users_Orders;
 
 /**
  * Scramble tests.
@@ -244,6 +245,9 @@ class ScrambleTest extends Staging_Scrambler_TestCase {
 		);
 		// A copy of the email somewhere nothing scrambles, for the report to find.
 		update_user_meta( $customer->ID, 'nss_test_contact', $original );
+		// The search index Shop as Customer Pro keeps, a known plugin's user meta: deleted, so it is not a survivor.
+		update_user_meta( $customer->ID, 'shop_as_client_index', 'Joana Ferreira ' . $customer->user_login . ' ' . $original );
+		update_user_meta( $customer->ID, 'shop_as_client_index_last_update', '2026-12-17 10:00:00' );
 
 		$job = $this->scramble(
 			array(
@@ -309,6 +313,9 @@ class ScrambleTest extends Staging_Scrambler_TestCase {
 		$this->assertStringEndsWith( '@' . Hasher::EMAIL_DOMAIN, $visitor->comment_author_email );
 		$this->assertSame( '', $visitor->comment_author_url );
 
+		$this->assertFalse( metadata_exists( 'user', $customer->ID, 'shop_as_client_index' ), 'Known plugin user meta deleted' );
+		$this->assertFalse( metadata_exists( 'user', $customer->ID, 'shop_as_client_index_last_update' ) );
+
 		// Passwords, sessions, key, hashes.
 		$this->assertSame( $job['steps'][0]['changed'], 1 );
 		$this->assertFalse( get_option( Job::KEY_OPTION ) );
@@ -318,6 +325,43 @@ class ScrambleTest extends Staging_Scrambler_TestCase {
 		$report = Job::last_report();
 		global $wpdb;
 		$this->assertSame( array( $wpdb->usermeta => array( 'meta_value' => 1 ) ), $report['report']['found'] );
+	}
+
+	/**
+	 * The user meta keys a known plugin declares are deleted from scrambled accounts, and kept on
+	 * staff, whether or not the plugin is active.
+	 */
+	public function test_known_plugin_user_meta_deleted() {
+		$this->add_test_filter(
+			'nakedcat_staging_scrambler_known_plugins',
+			function ( $known ) {
+				$known['nss-test-index-plugin'] = array(
+					'name'       => 'Test index plugin',
+					'category'   => 'data',
+					'reason'     => 'Test.',
+					'default'    => false,
+					'deactivate' => false,
+					'user_meta'  => array( 'nss_test_index', 'bad key;DROP' ),
+				);
+				return $known;
+			}
+		);
+		$this->assertContains( 'nss_test_index', Scramble_Users_Orders::plugin_user_meta() );
+		$this->assertNotContains( 'bad key;DROP', Scramble_Users_Orders::plugin_user_meta(), 'Keys are checked' );
+
+		$customer = $this->customer( 'Ana', 'Silva' );
+		$staff    = $this->make_user( 'shop_manager', array( 'first_name' => 'Staff' ) );
+		$this->scope['users'][] = $staff->ID;
+		foreach ( array( $customer->ID, $staff->ID ) as $id ) {
+			update_user_meta( $id, 'nss_test_index', 'Name ' . $customer->user_email );
+			update_user_meta( $id, 'nss_test_other', 'kept' );
+		}
+
+		$this->scramble( array( 'users' => 1 ) );
+
+		$this->assertFalse( metadata_exists( 'user', $customer->ID, 'nss_test_index' ), 'Customer: deleted' );
+		$this->assertSame( 'kept', get_user_meta( $customer->ID, 'nss_test_other', true ), 'Other keys stay' );
+		$this->assertTrue( metadata_exists( 'user', $staff->ID, 'nss_test_index' ), 'Staff is never touched' );
 	}
 
 	/**

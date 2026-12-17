@@ -33,7 +33,7 @@ Every customer account and order gets fake values for first and last name, compa
 - **Orders,** in both storages (posts and HPOS, including the addresses table and the address search index): IP address and browser are removed. The note the customer wrote at checkout is replaced with `[customer note removed]` (or kept and cleaned, see below).
 - **Order notes** keep their text. The exact values of that order (name, email, phone, address) are replaced with the same fake values the order got, then any email, international phone number and IBAN.
 - **Also:** the WooCommerce customer lookup table, download permissions, the IP addresses in the download log, WooCommerce sessions, and the recipients in this plugin's own log of blocked emails.
-- **Known plugins' own tables,** such as MailPoet's subscribers, get the same fake values as the accounts, whether the plugin is active or not. They are listed with the plugin in [`data/known-plugins.php`](data/known-plugins.php).
+- **Known plugins' own tables,** such as MailPoet's subscribers, get the same fake values as the accounts, whether the plugin is active or not. The user meta keys where a known plugin keeps a copy of a name, login or email, such as the customer search index of Shop as Customer Pro, are deleted. Both are listed with the plugin in [`data/known-plugins.php`](data/known-plugins.php), and in [Known plugins](#known-plugins) below.
 - **Staff is never touched:** anyone with `edit_posts` or `manage_woocommerce`, plus their orders and comments. There is no option to include them. The dry run lists who is kept.
 
 Everything is written with direct database queries, never through the WooCommerce order classes, so no hook fires that would send a scrambled order to an outside service.
@@ -168,9 +168,52 @@ After the scrambling, every table of the site, plugin tables included, is search
 
 Action `nakedcat_staging_scrambler_purge_page_caches` fires when the login wall goes up or down, for page caches the plugin does not know.
 
+## Known plugins
+
+Everything the plugin does to a third-party plugin is declared in [`data/known-plugins.php`](data/known-plugins.php), and this table is built from it. A plugin is deactivated, so it cannot act on real customers or services, and the personal data it keeps in its own tables or in user meta is scrambled or deleted, whether the plugin is active or not.
+
+<!-- known-plugins:start -->
+| Plugin | Folder | Why | What is done |
+|---|---|---|---|
+| MailPoet | `mailpoet` | Sends newsletters and automatic emails through its own sending service, not wp_mail(). | Deactivated by default. Scrambles its tables: `mailpoet_subscribers` |
+| MailPoet Premium | `mailpoet-premium` | Add-on of MailPoet, which sends through its own sending service. | Deactivated by default |
+| Mailchimp for WooCommerce | `mailchimp-for-woocommerce` | Syncs customers, orders and carts to the real Mailchimp audience, which can trigger real campaigns. | Deactivated by default |
+| MC4WP: Mailchimp for WordPress | `mailchimp-for-wp` | Test sign-ups are added to the real Mailchimp list. | Deactivated by default |
+| Newsletter | `newsletter` | Sends queued newsletters from the copy. | Deactivated by default |
+| Mailster | `mailster` | Sends queued campaigns from the copy, possibly through its own delivery service. | Deactivated by default |
+| FluentCRM | `fluent-crm` | Runs automations and sends campaigns from the copy. | Deactivated by default |
+| Klaviyo | `klaviyo` | Sends events (started checkout, placed order) to the real Klaviyo account, which can trigger flows to real customers. | Deactivated by default |
+| Omnisend | `omnisend-connect` | Syncs contacts and orders to the real Omnisend account, which can trigger automations. | Deactivated by default |
+| Brevo | `mailin` | Syncs contacts to the real Brevo account and can send email and SMS through it. | Deactivated by default |
+| ActiveCampaign for WooCommerce | `activecampaign-for-woocommerce` | Syncs customers and abandoned carts to the real ActiveCampaign account. | Deactivated by default |
+| HubSpot | `leadin` | Sends form submissions and contacts to the real HubSpot account. | Deactivated by default |
+| WP Fusion Lite | `wp-fusion-lite` | Syncs users and tags to the real CRM. | Deactivated by default |
+| WP Fusion | `wp-fusion` | Syncs users, orders and tags to the real CRM. | Deactivated by default |
+| AutomateWoo | `automatewoo` | Runs workflows that can send SMS and call webhooks or other services, not only email. | Deactivated by default |
+| Gravity Forms Webhooks Add-On | `gravityformswebhooks` | Sends each form entry to the webhook URLs set in its feeds, such as Zapier or a CRM. | Deactivated by default |
+| Gravity Forms Zapier Add-On | `gravityformszapier` | Sends each form entry to the real Zapier hooks set in its feeds. | Deactivated by default |
+| Gravity Forms Mailchimp Add-On | `gravityformsmailchimp` | Subscribes the people who send a form to the real Mailchimp audience. | Deactivated by default |
+| Gravity Forms Google Analytics Add-On | `gravityformsgoogleanalytics` | Sends form conversion events to the real Google Analytics property with the Measurement Protocol. | Deactivated by default |
+| Meta for WooCommerce | `facebook-for-woocommerce` | Syncs the product catalog and sends conversion events to the real Meta account. | Deactivated by default |
+| Google for WooCommerce | `google-listings-and-ads` | Syncs products to the real Google Merchant Center account. | Deactivated by default |
+| Pinterest for WooCommerce | `pinterest-for-woocommerce` | Syncs the product catalog to the real Pinterest account. | Deactivated by default |
+| TikTok | `tiktok-for-business` | Syncs the product catalog and sends events to the real TikTok account. | Deactivated by default |
+| WooCommerce Square | `woocommerce-square` | Syncs products and stock with the real Square account, in both directions. | Deactivated by default |
+| ShipStation for WooCommerce | `woocommerce-shipstation-integration` | Exposes test orders to the real ShipStation account, where they can be shipped. | Deactivated by default |
+| Jetpack | `jetpack` | Syncs content to WordPress.com and can share posts to social networks. It detects copies by itself, so it is not selected by default. | Deactivated when selected |
+| Invoicing with InvoiceXpress for WooCommerce | `woo-billing-with-invoicexpress` | Issues real invoices in the InvoiceXpress account for test orders. | Deactivated by default |
+| Invoicing with InvoiceXpress for WooCommerce PRO | `woo-billing-with-invoicexpress-pro` | Issues real invoices in the InvoiceXpress account for test orders. | Deactivated by default |
+| Moloni | `moloni` | Issues real documents in the Moloni account and can sync products and stock. | Deactivated by default |
+| Vendus | `VendusWoocommerce` | Issues real invoices in the Vendus account for test orders. | Deactivated by default |
+| KeyInvoice | `keyinvoice` | Issues real invoices in the KeyInvoice account for test orders. | Deactivated by default |
+| Shop as Customer Pro | `shop-as-client-pro` | Keeps a search index of each customer's name, login and email in user meta. The index is deleted, and the plugin builds it again from the scrambled values with wp shop-as-client-pro rebuild-users-index. | Left active. Deletes the user meta `shop_as_client_index`, `shop_as_client_index_last_update` |
+| DPD Portugal for WooCommerce | `woo-dpd-portugal` | Creates real shipments and labels in the DPD account for test orders. | Deactivated by default |
+| UpdraftPlus | `updraftplus` | Scheduled backups of the copy are sent to the same remote storage as production, where they can replace real backups. | Deactivated by default |
+<!-- known-plugins:end -->
+
 ## Contributing
 
-The known plugins and known gateways lists are meant to grow. To add one, open a pull request with an entry in [`data/known-plugins.php`](data/known-plugins.php) or [`data/known-gateways.php`](data/known-gateways.php): the plugin folder, its name, a category, why it should be deactivated on a staging copy, and whether it is selected by default. If the plugin keeps personal data in its own tables, add them too, with the columns to scramble: the file's header explains the format.
+The known plugins and known gateways lists are meant to grow. To add one, open a pull request with an entry in [`data/known-plugins.php`](data/known-plugins.php) or [`data/known-gateways.php`](data/known-gateways.php): the plugin folder, its name, a category, why it should be deactivated on a staging copy, and whether it is selected by default. If the plugin keeps personal data in its own tables, add them too, with the columns to scramble, and the user meta keys that hold a copy of a name, login or email: the file's header explains the format. Then run `php bin/known-plugins-table.php --write` to update the table above: a test fails when it is out of date.
 
 ## Requirements
 

@@ -495,7 +495,7 @@ class CLI {
 		$found  = Tools\Deactivate_Plugins::found();
 		$active = wp_list_pluck( $found, 'folder' );
 		$rows   = array();
-		foreach ( Tools\Deactivate_Plugins::known_plugins() as $folder => $entry ) {
+		foreach ( Tools\Deactivate_Plugins::deactivatable() as $folder => $entry ) {
 			$is_active = in_array( $folder, $active, true );
 			if ( ! $is_active && empty( $assoc_args['all'] ) ) {
 				continue;

@@ -16,6 +16,7 @@
 *phpunit.xml.dist*
 *.phpunit.cache*
 tests
+bin
 specs
 test-results
 
